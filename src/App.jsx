@@ -30,12 +30,26 @@ export default function App() {
     return { os: 'windows', label: 'Windows', icon: Monitor };
   }, []);
 
+  const formatSsoUrl = (session) => {
+    if (!session?.access_token || !session?.refresh_token) return WEB_PLAYER_URL;
+    const nowSec = Math.round(Date.now() / 1000);
+    const expiresAt = session.expires_at ? Number(session.expires_at) : (nowSec + (Number(session.expires_in) || 3600));
+    const expiresIn = Math.max(60, Number(session.expires_in) || (expiresAt - nowSec) || 3600);
+    const tokenType = session.token_type || 'bearer';
+    return `${WEB_PLAYER_URL}/#access_token=${encodeURIComponent(session.access_token)}&refresh_token=${encodeURIComponent(session.refresh_token)}&expires_in=${encodeURIComponent(String(expiresIn))}&expires_at=${encodeURIComponent(String(expiresAt))}&token_type=${encodeURIComponent(tokenType)}`;
+  };
+
   const buildWebPlayerSsoUrl = async () => {
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session?.access_token && session?.refresh_token) {
-        return `${WEB_PLAYER_URL}/#access_token=${encodeURIComponent(session.access_token)}&refresh_token=${encodeURIComponent(session.refresh_token)}&token_type=bearer`;
+      let { data: { session } } = await supabase.auth.getSession();
+      const nowSec = Math.round(Date.now() / 1000);
+      if (session && (!session.expires_at || Number(session.expires_at) - nowSec < 120)) {
+        const refreshed = await supabase.auth.refreshSession();
+        if (refreshed?.data?.session) {
+          session = refreshed.data.session;
+        }
       }
+      return formatSsoUrl(session);
     } catch (e) {
       console.warn("Could not retrieve session tokens for SSO:", e);
     }
@@ -60,9 +74,7 @@ export default function App() {
       try {
         if (sessionStorage.getItem('euphony_sso_redirect') === '1') {
           sessionStorage.removeItem('euphony_sso_redirect');
-          const ssoUrl = session?.access_token && session?.refresh_token
-            ? `${WEB_PLAYER_URL}/#access_token=${encodeURIComponent(session.access_token)}&refresh_token=${encodeURIComponent(session.refresh_token)}&token_type=bearer`
-            : WEB_PLAYER_URL;
+          const ssoUrl = await buildWebPlayerSsoUrl();
           launchWebPlayerUrl(ssoUrl, true);
         }
       } catch (e) {

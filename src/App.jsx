@@ -119,58 +119,20 @@ export default function App() {
     }
   };
 
-  const platforms = [
-    {
-      id: 'windows',
-      name: 'Windows',
-      tagline: 'Windows 10, 11 (64-bit)',
-      icon: Monitor,
-      filename: 'Euphony-Setup.exe',
-      size: '125 MB',
-      version: 'v1.0.0',
-      downloadUrl: '/downloads/Euphony-Setup.exe',
-      description: 'Native installer with hardware audio acceleration, system media hotkeys, and desktop shortcut.',
-      features: ['Hardware-accelerated audio', 'Full stem separation engine', 'System tray & background playback', 'Auto-launch on startup']
-    },
-    {
-      id: 'mac',
-      name: 'MacBook & Mac',
-      tagline: 'macOS 11+ (Apple Silicon & Intel)',
-      icon: Apple,
-      filename: 'Euphony-mac.zip',
-      size: 'Universal App',
-      version: 'v1.0.0',
-      downloadUrl: '/downloads/Euphony-mac.zip',
-      description: 'Standalone macOS application tailored for Apple Silicon & Intel with 1-click Gatekeeper bypass and Dock integration.',
-      features: ['Apple Silicon native speed', 'CoreAudio ultra-low latency', 'Gatekeeper bypass built-in', 'Add to Dock & Launchpad']
-    },
-    {
-      id: 'android',
-      name: 'Android',
-      tagline: 'Android 7.0 and up',
-      icon: Smartphone,
-      filename: 'Euphony.apk',
-      size: '8.9 MB',
-      version: 'v1.0.0',
-      downloadUrl: '/downloads/Euphony.apk',
-      description: 'Official standalone Android package (.apk) with lock-screen notification player and background audio.',
-      features: ['Direct APK installation', 'Lock-screen media controller', 'Offline audio cache', 'Battery-optimized backgrounding']
-    },
-    {
-      id: 'ios',
-      name: 'iPhone & iPad',
-      tagline: 'iOS 15.0 and up',
-      icon: Apple,
-      filename: 'Euphony.mobileconfig',
-      size: 'WebClip Profile',
-      version: 'v1.0.0',
-      downloadUrl: '/downloads/Euphony.mobileconfig',
-      description: 'Official Apple WebClip profile (.mobileconfig) & Safari 1-tap Home Screen install with full background audio.',
-      features: ['Direct WebClip profile install', 'Full screen native feel', 'Background audio playback', 'Bypasses App Store restrictions']
-    }
-  ];
+  const isAndroid = detectedDevice.os === 'android';
 
-  const primaryPlatform = platforms.find(p => p.id === detectedDevice.os) || platforms[0];
+  const androidPlatform = {
+    id: 'android',
+    name: 'Android Mobile',
+    tagline: 'Android 7.0 and up (Mobile Only)',
+    icon: Smartphone,
+    filename: 'Euphony.apk',
+    size: '6.5 MB',
+    version: 'v1.5.0',
+    downloadUrl: '/downloads/Euphony.apk',
+    description: 'Official standalone Android package (.apk) with background playback, Custom Tab Google sign-in, and lock-screen media controls.',
+    features: ['Direct APK installation', 'Lock-screen media controller', 'In-app Google sign-in', 'Background playback']
+  };
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
@@ -389,7 +351,7 @@ export default function App() {
           }}>
             <a href="#choice" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '15px', fontWeight: '600', color: '#1E293B' }}>Overview</a>
             <a href="#why-euphony" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '15px', fontWeight: '600', color: '#1E293B' }}>Why Euphony?</a>
-            <a href="#download" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '15px', fontWeight: '600', color: '#1E293B' }}>Download Apps</a>
+            <a href="#download" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '15px', fontWeight: '600', color: '#1E293B' }}>Android APK</a>
             <button
               onClick={() => { setMobileMenuOpen(false); handleOpenWebPlayer(); }}
               className="btn-primary"
@@ -439,7 +401,7 @@ export default function App() {
             marginBottom: '28px'
           }}>
             <Sparkles size={15} />
-            <span>Detected your device: {detectedDevice.label} • Official v1.0 Ready</span>
+            <span>Detected your device: {detectedDevice.label} • Official v1.5 Ready</span>
           </div>
 
           {/* Main Headline */}
@@ -469,10 +431,10 @@ export default function App() {
             maxWidth: '680px',
             margin: '0 auto 36px'
           }}>
-            Experience real-time 4-stem isolation, personalized smart playlists, and seamless listening on your browser or native apps.
+            Experience real-time 4-stem isolation, personalized smart playlists, and seamless listening via Web Streaming on PC &amp; Mobile or our standalone Android APK.
           </p>
 
-          {/* Dual Action Buttons (Native App First) */}
+          {/* Dual Action Buttons */}
           <div style={{
             display: 'flex',
             alignItems: 'center',
@@ -481,47 +443,82 @@ export default function App() {
             flexWrap: 'wrap',
             marginBottom: '40px'
           }}>
-            {/* Primary Choice: Direct Download Official Native App */}
-            <a
-              href={primaryPlatform.downloadUrl}
-              download={primaryPlatform.filename}
-              onClick={() => {
-                if (detectedDevice.os === 'android') {
-                  setActivePlatformModal(primaryPlatform);
-                }
-              }}
-              className="btn-primary"
-              style={{
-                padding: '16px 32px',
-                borderRadius: '30px',
-                fontSize: '16px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '10px',
-                textDecoration: 'none',
-                boxShadow: '0 8px 24px rgba(0, 102, 255, 0.4)'
-              }}
-            >
-              <Download size={18} color="#FFFFFF" />
-              <span>Download Native App for {detectedDevice.label}</span>
-            </a>
+            {isAndroid ? (
+              <>
+                <a
+                  href={androidPlatform.downloadUrl}
+                  download={androidPlatform.filename}
+                  onClick={() => setActivePlatformModal(androidPlatform)}
+                  className="btn-primary"
+                  style={{
+                    padding: '16px 32px',
+                    borderRadius: '30px',
+                    fontSize: '16px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    textDecoration: 'none',
+                    boxShadow: '0 8px 24px rgba(0, 102, 255, 0.4)'
+                  }}
+                >
+                  <Download size={18} color="#FFFFFF" />
+                  <span>Download Android App (.apk)</span>
+                </a>
 
-            {/* Secondary Choice: Web Player */}
-            <button
-              onClick={handleOpenWebPlayer}
-              className="btn-secondary"
-              style={{
-                padding: '16px 28px',
-                borderRadius: '30px',
-                fontSize: '16px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '10px'
-              }}
-            >
-              <Play size={18} fill="#0066FF" color="#0066FF" />
-              <span>Stream in Web Browser</span>
-            </button>
+                <button
+                  onClick={handleOpenWebPlayer}
+                  className="btn-secondary"
+                  style={{
+                    padding: '16px 28px',
+                    borderRadius: '30px',
+                    fontSize: '16px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '10px'
+                  }}
+                >
+                  <Play size={18} fill="#0066FF" color="#0066FF" />
+                  <span>Stream in Web Browser</span>
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  onClick={handleOpenWebPlayer}
+                  className="btn-primary"
+                  style={{
+                    padding: '16px 32px',
+                    borderRadius: '30px',
+                    fontSize: '16px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    boxShadow: '0 8px 24px rgba(0, 102, 255, 0.4)'
+                  }}
+                >
+                  <Play size={18} fill="#FFFFFF" color="#FFFFFF" />
+                  <span>Stream in Web Browser</span>
+                </button>
+
+                <a
+                  href={androidPlatform.downloadUrl}
+                  download={androidPlatform.filename}
+                  className="btn-secondary"
+                  style={{
+                    padding: '16px 28px',
+                    borderRadius: '30px',
+                    fontSize: '16px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    textDecoration: 'none'
+                  }}
+                >
+                  <Download size={18} color="#0066FF" />
+                  <span>Download Android .apk</span>
+                </a>
+              </>
+            )}
           </div>
 
           {/* Quick Metrics / Assurance Badges */}
@@ -556,103 +553,105 @@ export default function App() {
           <h2 style={{ fontSize: '32px', fontWeight: '800', color: '#0F172A', letterSpacing: '-0.5px', marginBottom: '12px' }}>
             Choose how you want to listen
           </h2>
-          <p style={{ fontSize: '16px', color: '#64748B', maxWidth: '580px', margin: '0 auto' }}>
-            Enjoy the full Euphony studio suite instantly in your browser, or install the native standalone app for maximum hardware acceleration.
-          </p>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
-          
-          {/* Card 1: Web Player */}
-          <div className="glass-card" style={{ padding: '36px', borderRadius: '24px', display: 'flex', flexDirection: 'column', position: 'relative' }}>
-            <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: '#EBF3FF', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
-              <Radio size={24} color="#0066FF" />
-            </div>
-            <div style={{ display: 'inline-block', padding: '3px 10px', borderRadius: '8px', background: '#F1F5F9', color: '#475569', fontSize: '11px', fontWeight: '700', textTransform: 'uppercase', marginBottom: '12px', alignSelf: 'flex-start' }}>
-              Instant • Zero Install
-            </div>
-            <h3 style={{ fontSize: '24px', fontWeight: '800', color: '#0F172A', marginBottom: '12px' }}>
-              Euphony Web Player
-            </h3>
-            <p style={{ fontSize: '14px', color: '#64748B', lineHeight: '1.6', marginBottom: '24px', flex: 1 }}>
-              Start streaming immediately from Chrome, Safari, Edge, or Firefox. Features real-time multi-stem isolation, keyboard shortcuts, and full account synchronization.
+            <p style={{ fontSize: '16px', color: '#64748B', maxWidth: '580px', margin: '0 auto' }}>
+              Enjoy the full Euphony studio suite instantly in your PC or mobile browser, or install the standalone Android APK on Android phones.
             </p>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '28px', fontSize: '13px', color: '#334155' }}>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Check size={16} color="#0066FF" /> Works in any modern web browser
-              </li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Check size={16} color="#0066FF" /> Full 4-stem real-time separation
-              </li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Check size={16} color="#0066FF" /> Synced listening history & favorites
-              </li>
-            </ul>
-            <button
-              onClick={handleOpenWebPlayer}
-              className="btn-primary"
-              style={{
-                width: '100%',
-                padding: '14px',
-                borderRadius: '14px',
-                fontSize: '15px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px'
-              }}
-            >
-              <span>Continue on Web Player</span>
-              <ArrowRight size={16} />
-            </button>
           </div>
 
-          {/* Card 2: Native App */}
-          <div className="glass-card" style={{ padding: '36px', borderRadius: '24px', display: 'flex', flexDirection: 'column', position: 'relative', border: '2px solid rgba(0, 102, 255, 0.4)' }}>
-            <div style={{ position: 'absolute', top: '16px', right: '16px', background: 'linear-gradient(135deg, #0066FF, #0052CC)', color: '#FFFFFF', fontSize: '11px', fontWeight: '800', padding: '4px 10px', borderRadius: '12px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-              Recommended
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
+            
+            {/* Card 1: Web Player */}
+            <div className="glass-card" style={{ padding: '36px', borderRadius: '24px', display: 'flex', flexDirection: 'column', position: 'relative' }}>
+              <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: '#EBF3FF', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
+                <Radio size={24} color="#0066FF" />
+              </div>
+              <div style={{ display: 'inline-block', padding: '3px 10px', borderRadius: '8px', background: '#F1F5F9', color: '#475569', fontSize: '11px', fontWeight: '700', textTransform: 'uppercase', marginBottom: '12px', alignSelf: 'flex-start' }}>
+                PC &amp; Mobile • Zero Install
+              </div>
+              <h3 style={{ fontSize: '24px', fontWeight: '800', color: '#0F172A', marginBottom: '12px' }}>
+                Euphony Web Streaming
+              </h3>
+              <p style={{ fontSize: '14px', color: '#64748B', lineHeight: '1.6', marginBottom: '24px', flex: 1 }}>
+                Start streaming immediately on Windows, Mac, iPhone, or Android in Chrome, Safari, Edge, or Firefox with full 4-stem isolation and account sync.
+              </p>
+              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '28px', fontSize: '13px', color: '#334155' }}>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <Check size={16} color="#0066FF" /> Works on both PC and mobile browsers
+                </li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <Check size={16} color="#0066FF" /> Full 4-stem real-time separation
+                </li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <Check size={16} color="#0066FF" /> Synced listening history &amp; favorites
+                </li>
+              </ul>
+              <button
+                onClick={handleOpenWebPlayer}
+                className="btn-primary"
+                style={{
+                  width: '100%',
+                  padding: '14px',
+                  borderRadius: '14px',
+                  fontSize: '15px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px'
+                }}
+              >
+                <span>Continue on Web Player</span>
+                <ArrowRight size={16} />
+              </button>
             </div>
-            <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: 'rgba(0, 102, 255, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
-              <Download size={24} color="#0066FF" />
+
+            {/* Card 2: Android APK */}
+            <div className="glass-card" style={{ padding: '36px', borderRadius: '24px', display: 'flex', flexDirection: 'column', position: 'relative', border: '2px solid rgba(0, 102, 255, 0.4)' }}>
+              <div style={{ position: 'absolute', top: '16px', right: '16px', background: 'linear-gradient(135deg, #0066FF, #0052CC)', color: '#FFFFFF', fontSize: '11px', fontWeight: '800', padding: '4px 10px', borderRadius: '12px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                Android Only
+              </div>
+              <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: 'rgba(0, 102, 255, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
+                <Download size={24} color="#0066FF" />
+              </div>
+              <div style={{ display: 'inline-block', padding: '3px 10px', borderRadius: '8px', background: '#DCFCE7', color: '#166534', fontSize: '11px', fontWeight: '700', textTransform: 'uppercase', marginBottom: '12px', alignSelf: 'flex-start' }}>
+                Android Mobile App
+              </div>
+              <h3 style={{ fontSize: '24px', fontWeight: '800', color: '#0F172A', marginBottom: '12px' }}>
+                Euphony Android APK
+              </h3>
+              <p style={{ fontSize: '14px', color: '#64748B', lineHeight: '1.6', marginBottom: '24px', flex: 1 }}>
+                Download the standalone Android application (.apk) for Android phones. Enjoy lock-screen media controls, Custom Tab Google sign-in, and background playback.
+              </p>
+              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '28px', fontSize: '13px', color: '#334155' }}>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <Check size={16} color="#10B981" /> Lock-screen &amp; media notification controls
+                </li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <Check size={16} color="#10B981" /> Dedicated background audio service
+                </li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <Check size={16} color="#10B981" /> Exclusively for Android mobile (7.0+)
+                </li>
+              </ul>
+              <a
+                href={androidPlatform.downloadUrl}
+                download={androidPlatform.filename}
+                onClick={() => setActivePlatformModal(androidPlatform)}
+                className="btn-primary"
+                style={{
+                  width: '100%',
+                  padding: '14px',
+                  borderRadius: '14px',
+                  fontSize: '15px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px'
+                }}
+              >
+                <span>Download Android .apk ({androidPlatform.size})</span>
+                <Download size={16} />
+              </a>
             </div>
-            <div style={{ display: 'inline-block', padding: '3px 10px', borderRadius: '8px', background: '#DCFCE7', color: '#166534', fontSize: '11px', fontWeight: '700', textTransform: 'uppercase', marginBottom: '12px', alignSelf: 'flex-start' }}>
-              Best Performance
-            </div>
-            <h3 style={{ fontSize: '24px', fontWeight: '800', color: '#0F172A', marginBottom: '12px' }}>
-              Euphony Native App
-            </h3>
-            <p style={{ fontSize: '14px', color: '#64748B', lineHeight: '1.6', marginBottom: '24px', flex: 1 }}>
-              Download the official desktop or mobile application for your device. Enjoy hardware audio acceleration, system hotkeys, lock-screen notifications, and offline caching.
-            </p>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '28px', fontSize: '13px', color: '#334155' }}>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Check size={16} color="#10B981" /> System media keys & lock-screen player
-              </li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Check size={16} color="#10B981" /> Dedicated background audio process
-              </li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Check size={16} color="#10B981" /> Available for Windows, Mac, Android, iOS
-              </li>
-            </ul>
-            <a
-              href="#download"
-              className="btn-primary"
-              style={{
-                width: '100%',
-                padding: '14px',
-                borderRadius: '14px',
-                fontSize: '15px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px'
-              }}
-            >
-              <span>Download Native App</span>
-              <Download size={16} />
-            </a>
-          </div>
 
         </div>
       </section>
@@ -717,215 +716,191 @@ export default function App() {
         </div>
       </section>
 
-      {/* ===================== DOWNLOAD FOR ALL DEVICES ===================== */}
-      <section id="download" style={{ padding: '90px 24px', maxWidth: '1100px', margin: '0 auto', width: '100%' }}>
+      {/* ===================== STREAM OR DOWNLOAD EUPHONY (2 OPTIONS ONLY) ===================== */}
+      <section id="download" style={{ padding: '90px 24px', maxWidth: '860px', margin: '0 auto', width: '100%' }}>
         <div style={{ textAlign: 'center', marginBottom: '56px' }}>
-          <span style={{ fontSize: '13px', fontWeight: '800', color: '#0066FF', textTransform: 'uppercase', letterSpacing: '1px' }}>Universal Compatibility</span>
+          <span style={{ fontSize: '13px', fontWeight: '800', color: '#0066FF', textTransform: 'uppercase', letterSpacing: '1px' }}>Universal Access</span>
           <h2 style={{ fontSize: '36px', fontWeight: '800', color: '#0F172A', letterSpacing: '-0.8px', marginTop: '8px', marginBottom: '12px' }}>
-            Download Euphony for your device
+            Stream or Download Euphony
           </h2>
           <p style={{ fontSize: '16px', color: '#64748B', maxWidth: '600px', margin: '0 auto' }}>
-            Choose your operating system below to download the official standalone package.
+            Use Web Streaming on any PC or mobile browser, or download the standalone APK for Android mobile.
           </p>
         </div>
 
-        {/* 4 Platforms Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px' }}>
-          {platforms.map(p => {
-            const Icon = p.icon;
-            const isCurrent = p.id === detectedDevice.os;
+        {/* 2-Card Grid Only: Web Streaming (PC & Mobile) + Android APK */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
+          {/* Option 1: Web Streaming for PC & Mobile */}
+          <div
+            className="glass-card"
+            style={{
+              padding: '32px 28px',
+              borderRadius: '20px',
+              display: 'flex',
+              flexDirection: 'column',
+              position: 'relative',
+              border: !isAndroid ? '2px solid #0066FF' : '1px solid #E2E8F0'
+            }}
+          >
+            {!isAndroid && (
+              <div style={{
+                position: 'absolute',
+                top: '-12px',
+                left: '50%',
+                transform: 'translateX(-50%)',
+                background: '#0066FF',
+                color: '#FFFFFF',
+                fontSize: '11px',
+                fontWeight: '800',
+                padding: '2px 10px',
+                borderRadius: '12px',
+                whiteSpace: 'nowrap'
+              }}>
+                Your Device
+              </div>
+            )}
 
-            return (
-              <div
-                key={p.id}
-                className="glass-card"
+            <div style={{
+              width: '52px',
+              height: '52px',
+              borderRadius: '14px',
+              background: !isAndroid ? '#0066FF' : '#F1F5F9',
+              color: !isAndroid ? '#FFFFFF' : '#0F172A',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginBottom: '18px'
+            }}>
+              <Monitor size={26} />
+            </div>
+
+            <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#0F172A', marginBottom: '4px' }}>
+              Web Streaming
+            </h3>
+            <span style={{ fontSize: '12px', color: '#64748B', marginBottom: '14px' }}>
+              PC &amp; Mobile Browsers (Windows, Mac, iOS, Android)
+            </span>
+
+            <p style={{ fontSize: '13px', color: '#475569', lineHeight: '1.5', marginBottom: '20px', flex: 1 }}>
+              Instant browser streaming across desktop and mobile with zero downloads, real-time 4-stem isolation, and synced playlists.
+            </p>
+
+            <div style={{ padding: '8px 12px', background: '#F8FAFC', borderRadius: '10px', marginBottom: '20px', fontSize: '11px', color: '#64748B', display: 'flex', justifyContent: 'space-between' }}>
+              <span>PC &amp; Mobile</span>
+              <span>Instant Web App</span>
+            </div>
+
+            <button
+              onClick={handleOpenWebPlayer}
+              className="btn-primary"
+              style={{
+                padding: '12px',
+                borderRadius: '12px',
+                fontSize: '14px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px'
+              }}
+            >
+              <Play size={16} /> Open Web Player
+            </button>
+          </div>
+
+          {/* Option 2: Android Mobile APK */}
+          <div
+            className="glass-card"
+            style={{
+              padding: '32px 28px',
+              borderRadius: '20px',
+              display: 'flex',
+              flexDirection: 'column',
+              position: 'relative',
+              border: isAndroid ? '2px solid #0066FF' : '1px solid #E2E8F0'
+            }}
+          >
+            {isAndroid && (
+              <div style={{
+                position: 'absolute',
+                top: '-12px',
+                left: '50%',
+                transform: 'translateX(-50%)',
+                background: '#0066FF',
+                color: '#FFFFFF',
+                fontSize: '11px',
+                fontWeight: '800',
+                padding: '2px 10px',
+                borderRadius: '12px',
+                whiteSpace: 'nowrap'
+              }}>
+                Your Device
+              </div>
+            )}
+
+            <div style={{
+              width: '52px',
+              height: '52px',
+              borderRadius: '14px',
+              background: isAndroid ? '#0066FF' : '#F1F5F9',
+              color: isAndroid ? '#FFFFFF' : '#0F172A',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginBottom: '18px'
+            }}>
+              <Smartphone size={26} />
+            </div>
+
+            <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#0F172A', marginBottom: '4px' }}>
+              {androidPlatform.name}
+            </h3>
+            <span style={{ fontSize: '12px', color: '#64748B', marginBottom: '14px' }}>
+              {androidPlatform.tagline}
+            </span>
+
+            <p style={{ fontSize: '13px', color: '#475569', lineHeight: '1.5', marginBottom: '20px', flex: 1 }}>
+              {androidPlatform.description}
+            </p>
+
+            <div style={{ padding: '8px 12px', background: '#F8FAFC', borderRadius: '10px', marginBottom: '20px', fontSize: '11px', color: '#64748B', display: 'flex', justifyContent: 'space-between' }}>
+              <span>{androidPlatform.version}</span>
+              <span>{androidPlatform.size}</span>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <a
+                href={androidPlatform.downloadUrl}
+                download={androidPlatform.filename}
+                className="btn-primary"
                 style={{
-                  padding: '28px 24px',
-                  borderRadius: '20px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  position: 'relative',
-                  border: isCurrent ? '2px solid #0066FF' : '1px solid #E2E8F0'
-                }}
-              >
-                {isCurrent && (
-                  <div style={{
-                    position: 'absolute',
-                    top: '-12px',
-                    left: '50%',
-                    transform: 'translateX(-50%)',
-                    background: '#0066FF',
-                    color: '#FFFFFF',
-                    fontSize: '11px',
-                    fontWeight: '800',
-                    padding: '2px 10px',
-                    borderRadius: '12px',
-                    whiteSpace: 'nowrap'
-                  }}>
-                    Your Device
-                  </div>
-                )}
-
-                <div style={{
-                  width: '52px',
-                  height: '52px',
-                  borderRadius: '14px',
-                  background: isCurrent ? '#0066FF' : '#F1F5F9',
-                  color: isCurrent ? '#FFFFFF' : '#0F172A',
+                  padding: '12px',
+                  borderRadius: '12px',
+                  fontSize: '14px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  marginBottom: '18px'
-                }}>
-                  <Icon size={26} />
-                </div>
-
-                <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#0F172A', marginBottom: '4px' }}>
-                  {p.name}
-                </h3>
-                <span style={{ fontSize: '12px', color: '#64748B', marginBottom: '14px' }}>
-                  {p.tagline}
-                </span>
-
-                <p style={{ fontSize: '13px', color: '#475569', lineHeight: '1.5', marginBottom: '20px', flex: 1 }}>
-                  {p.description}
-                </p>
-
-                <div style={{ padding: '8px 12px', background: '#F8FAFC', borderRadius: '10px', marginBottom: '20px', fontSize: '11px', color: '#64748B', display: 'flex', justifyContent: 'space-between' }}>
-                  <span>{p.version}</span>
-                  <span>{p.size}</span>
-                </div>
-
-                {p.id === 'windows' && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <a
-                      href={p.downloadUrl}
-                      download="Euphony-Setup.exe"
-                      className="btn-primary"
-                      style={{
-                        padding: '12px',
-                        borderRadius: '12px',
-                        fontSize: '14px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '8px'
-                      }}
-                    >
-                      <Download size={16} /> Download .exe
-                    </a>
-                    <button
-                      onClick={() => setActivePlatformModal(p)}
-                      className="btn-secondary"
-                      style={{
-                        padding: '10px',
-                        borderRadius: '12px',
-                        fontSize: '12px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '6px'
-                      }}
-                    >
-                      <ShieldCheck size={14} /> SmartScreen Bypass Guide
-                    </button>
-                  </div>
-                )}
-
-                {p.id === 'android' && (
-                  <a
-                    href={p.downloadUrl}
-                    download="Euphony.apk"
-                    className="btn-primary"
-                    style={{
-                      padding: '12px',
-                      borderRadius: '12px',
-                      fontSize: '14px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '8px'
-                    }}
-                  >
-                    <Download size={16} /> Download .apk (8.9 MB)
-                  </a>
-                )}
-
-                {p.id === 'mac' && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <a
-                      href={p.downloadUrl}
-                      download="Euphony-mac.zip"
-                      className="btn-primary"
-                      style={{
-                        padding: '12px',
-                        borderRadius: '12px',
-                        fontSize: '14px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '8px'
-                      }}
-                    >
-                      <Download size={16} /> Download for Mac (.zip)
-                    </a>
-                    <button
-                      onClick={() => setActivePlatformModal(p)}
-                      className="btn-secondary"
-                      style={{
-                        padding: '10px',
-                        borderRadius: '12px',
-                        fontSize: '12px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '6px'
-                      }}
-                    >
-                      <Apple size={14} /> Gatekeeper & Dock Guide
-                    </button>
-                  </div>
-                )}
-
-                {p.id === 'ios' && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <a
-                      href={p.downloadUrl}
-                      download="Euphony.mobileconfig"
-                      className="btn-primary"
-                      style={{
-                        padding: '12px',
-                        borderRadius: '12px',
-                        fontSize: '14px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '8px'
-                      }}
-                    >
-                      <Download size={16} /> Download iOS App Profile
-                    </a>
-                    <button
-                      onClick={() => setActivePlatformModal(p)}
-                      className="btn-secondary"
-                      style={{
-                        padding: '10px',
-                        borderRadius: '12px',
-                        fontSize: '12px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '6px'
-                      }}
-                    >
-                      <Smartphone size={14} /> 1-Tap Safari Home Screen Guide
-                    </button>
-                  </div>
-                )}
-
-              </div>
-            );
-          })}
+                  gap: '8px'
+                }}
+              >
+                <Download size={16} /> Download .apk ({androidPlatform.size})
+              </a>
+              <button
+                onClick={() => setActivePlatformModal(androidPlatform)}
+                className="btn-secondary"
+                style={{
+                  padding: '10px',
+                  borderRadius: '12px',
+                  fontSize: '12px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px'
+                }}
+              >
+                <Smartphone size={14} /> Android APK Install Guide
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -941,7 +916,7 @@ export default function App() {
                 <span style={{ fontSize: '20px', fontWeight: '800', color: '#FFFFFF' }}>Euphony</span>
               </div>
               <p style={{ fontSize: '13px', lineHeight: '1.6', color: '#64748B' }}>
-                The open studio music player. Stream tracks, isolate stems in real-time, and sync music across Windows, Mac, Android, iOS, and the web.
+                The open studio music player. Stream tracks, isolate stems in real-time, and sync music via Web Streaming on PC &amp; Mobile or the standalone Android APK.
               </p>
             </div>
 
@@ -950,10 +925,8 @@ export default function App() {
               <div>
                 <h4 style={{ fontSize: '14px', fontWeight: '700', color: '#FFFFFF', marginBottom: '14px' }}>Player</h4>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '13px' }}>
-                  <button onClick={handleOpenWebPlayer} style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', color: '#94A3B8', transition: 'color 0.2s', cursor: 'pointer', fontSize: '13px' }}>Open Web Player</button>
-                  <a href="#download" style={{ color: '#94A3B8', transition: 'color 0.2s' }}>Windows App (.exe)</a>
-                  <a href="#download" style={{ color: '#94A3B8', transition: 'color 0.2s' }}>Android App (.apk)</a>
-                  <a href="#download" style={{ color: '#94A3B8', transition: 'color 0.2s' }}>macOS & iOS</a>
+                  <button onClick={handleOpenWebPlayer} style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', color: '#94A3B8', transition: 'color 0.2s', cursor: 'pointer', fontSize: '13px' }}>Web Streaming (PC &amp; Mobile)</button>
+                  <a href="#download" style={{ color: '#94A3B8', transition: 'color 0.2s' }}>Android Mobile App (.apk)</a>
                 </div>
               </div>
 
@@ -1018,7 +991,7 @@ export default function App() {
         }}
       />
 
-      {/* ===================== PLATFORM DETAIL MODAL (iOS, macOS, Windows Bypass) ===================== */}
+      {/* ===================== ANDROID INSTALL MODAL ===================== */}
       {activePlatformModal && (
         <div
           className="fade-in"
@@ -1072,163 +1045,60 @@ export default function App() {
               <X size={16} />
             </button>
 
-            {/* Modal Header */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '20px' }}>
               <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: '#0066FF', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                {activePlatformModal.id === 'windows' ? <Monitor size={24} /> : activePlatformModal.id === 'android' ? <Smartphone size={24} /> : <Apple size={26} />}
+                <Smartphone size={24} />
               </div>
               <div>
                 <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#0F172A', margin: 0 }}>
-                  {activePlatformModal.id === 'ios' ? 'Install on iPhone / iPad' : activePlatformModal.id === 'mac' ? 'Install on MacBook & Mac' : activePlatformModal.id === 'windows' ? 'Install on Windows' : 'Install on Android'}
+                  Install on Android Mobile
                 </h3>
                 <span style={{ fontSize: '12px', color: '#0066FF', fontWeight: '700' }}>
-                  {activePlatformModal.id === 'ios' ? '⚡ Apple App Store Bypass Guide' : activePlatformModal.id === 'mac' ? '🛡️ Apple Gatekeeper Bypass Guide' : '🚀 Standalone Installation Guide'}
+                  Official Android APK ({androidPlatform.version} • {androidPlatform.size})
                 </span>
               </div>
             </div>
 
-            {/* Android Specific Content */}
-            {activePlatformModal.id === 'android' && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', marginBottom: '24px' }}>
-                <div style={{ padding: '14px', borderRadius: '14px', background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.25)', fontSize: '13px', color: '#065F46', lineHeight: '1.5' }}>
-                  <strong>Real Native Android App (Like Spotify & ZArchiver):</strong> This installs directly from the official APK package onto your phone with its own app icon, background lock-screen audio, and <strong>zero browser address bars</strong>.
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', marginBottom: '24px' }}>
+              <div style={{ padding: '14px', borderRadius: '14px', background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.25)', fontSize: '13px', color: '#065F46', lineHeight: '1.5' }}>
+                <strong>Standalone Android App:</strong> Installs directly from the official APK package onto your Android phone with the black Euphony icon, background playback, and Custom Tab Google sign-in.
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                <a
+                  href="/downloads/Euphony.apk"
+                  download="Euphony.apk"
+                  className="btn-primary"
+                  style={{ padding: '12px 18px', borderRadius: '12px', fontSize: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', textDecoration: 'none', background: 'linear-gradient(135deg, #10B981, #059669)' }}
+                >
+                  <Download size={16} /> Download Euphony.apk ({androidPlatform.size})
+                </a>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', color: '#334155', lineHeight: '1.5' }}>
+                <div style={{ background: '#F8FAFC', padding: '12px 14px', borderRadius: '12px' }}>
+                  <div style={{ fontWeight: '700', color: '#0F172A', marginBottom: '4px' }}>Step 1: Download the Official APK</div>
+                  <span>When Chrome warns <em>"File might be harmful"</em>, tap <strong>"Download anyway"</strong>.</span>
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  <a
-                    href="/downloads/Euphony.apk"
-                    download="Euphony.apk"
-                    className="btn-primary"
-                    style={{ padding: '12px 18px', borderRadius: '12px', fontSize: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', textDecoration: 'none', background: 'linear-gradient(135deg, #10B981, #059669)' }}
-                  >
-                    <Download size={16} /> Download Euphony.apk (8.9 MB)
-                  </a>
+                <div style={{ background: '#F8FAFC', padding: '12px 14px', borderRadius: '12px' }}>
+                  <div style={{ fontWeight: '700', color: '#0F172A', marginBottom: '4px' }}>Step 2: Install from Notification or Downloads</div>
+                  <span>Open your <strong>Files / Downloads</strong> app, tap <strong>Euphony.apk</strong>, and tap <strong>"Install"</strong> (allow unknown apps from this source if prompted).</span>
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', color: '#334155', lineHeight: '1.5' }}>
-                  <div style={{ background: '#F8FAFC', padding: '12px 14px', borderRadius: '12px' }}>
-                    <div style={{ fontWeight: '700', color: '#0F172A', marginBottom: '4px' }}>Step 1: Download the Official APK</div>
-                    <span>When Chrome warns <em>"File might be harmful"</em>, tap <strong>"Download anyway"</strong>. (Euphony is 100% clean and verified).</span>
-                  </div>
-
-                  <div style={{ background: '#F8FAFC', padding: '12px 14px', borderRadius: '12px' }}>
-                    <div style={{ fontWeight: '700', color: '#0F172A', marginBottom: '4px' }}>Step 2: Install from Notification or Downloads</div>
-                    <span>Swipe down your notification bar or open your <strong>Files / Downloads</strong> app, tap <strong>Euphony.apk</strong>, and tap <strong>"Install"</strong>. (If asked to allow unknown apps from this source, toggle allow).</span>
-                  </div>
-
-                  <div style={{ background: '#F8FAFC', padding: '12px 14px', borderRadius: '12px' }}>
-                    <div style={{ fontWeight: '700', color: '#0F172A', marginBottom: '4px' }}>Step 3: Open Pure Native App</div>
-                    <span>Tap <strong>"Open"</strong>. Euphony will launch as a full native app directly from your phone's home screen — with NO browser URL bar and full lock-screen media controls!</span>
-                  </div>
+                <div style={{ background: '#F8FAFC', padding: '12px 14px', borderRadius: '12px' }}>
+                  <div style={{ fontWeight: '700', color: '#0F172A', marginBottom: '4px' }}>Step 3: Open Pure Native App</div>
+                  <span>Tap <strong>"Open"</strong> to launch Euphony directly from your phone's home screen with full background playback.</span>
                 </div>
               </div>
-            )}
-
-            {/* iOS Specific Content */}
-            {activePlatformModal.id === 'ios' && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', marginBottom: '24px' }}>
-                <div style={{ padding: '14px', borderRadius: '14px', background: 'rgba(0, 102, 255, 0.08)', border: '1px solid rgba(0, 102, 255, 0.2)', fontSize: '13px', color: '#1E293B', lineHeight: '1.5' }}>
-                  <strong>How we bypass Apple restrictions:</strong> iOS blocks third-party app downloads outside the App Store. Euphony uses Apple’s official <strong>WebClip Configuration Profile</strong> and <strong>Home Screen Standalone Engine</strong> to install directly onto your device with full-screen experience and background audio!
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  <div style={{ fontSize: '14px', fontWeight: '700', color: '#0F172A' }}>Method 1: Direct WebClip Profile (Recommended)</div>
-                  <a
-                    href="/downloads/Euphony.mobileconfig"
-                    download="Euphony.mobileconfig"
-                    className="btn-primary"
-                    style={{ padding: '12px 18px', borderRadius: '12px', fontSize: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', textDecoration: 'none' }}
-                  >
-                    <Download size={16} /> Download Euphony.mobileconfig
-                  </a>
-                  <div style={{ fontSize: '12.5px', color: '#64748B', lineHeight: '1.45', background: '#F8FAFC', padding: '10px 14px', borderRadius: '10px' }}>
-                    1. Tap the download button above and tap <strong>Allow</strong> in Safari.<br />
-                    2. Open your iPhone/iPad <strong>Settings</strong> ➔ tap <strong>"Profile Downloaded"</strong> at the top.<br />
-                    3. Tap <strong>Install</strong> in the top-right corner. The official Euphony icon will appear on your Home Screen!
-                  </div>
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  <div style={{ fontSize: '14px', fontWeight: '700', color: '#0F172A' }}>Method 2: Safari 1-Tap Home Screen</div>
-                  <div style={{ fontSize: '12.5px', color: '#475569', lineHeight: '1.5', background: '#F8FAFC', padding: '10px 14px', borderRadius: '10px' }}>
-                    1. In Safari, navigate to <strong>euphony-music.vercel.app</strong>.<br />
-                    2. Tap the <strong>Share</strong> button (box with upward arrow) at the bottom.<br />
-                    3. Scroll and select <strong>"Add to Home Screen"</strong>, then tap <strong>Add</strong>.
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* macOS Specific Content */}
-            {activePlatformModal.id === 'mac' && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', marginBottom: '24px' }}>
-                <div style={{ padding: '14px', borderRadius: '14px', background: 'rgba(0, 102, 255, 0.08)', border: '1px solid rgba(0, 102, 255, 0.2)', fontSize: '13px', color: '#1E293B', lineHeight: '1.5' }}>
-                  <strong>How to bypass macOS Gatekeeper:</strong> Apple blocks apps downloaded from the web that are not distributed through the Mac App Store. Follow the steps below to bypass this warning and launch Euphony instantly!
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  <a
-                    href="/downloads/Euphony-mac.zip"
-                    download="Euphony-mac.zip"
-                    className="btn-primary"
-                    style={{ padding: '12px 18px', borderRadius: '12px', fontSize: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', textDecoration: 'none' }}
-                  >
-                    <Download size={16} /> Download Euphony for Mac (.zip)
-                  </a>
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', color: '#334155', lineHeight: '1.5' }}>
-                  <div style={{ background: '#F8FAFC', padding: '12px 14px', borderRadius: '12px' }}>
-                    <div style={{ fontWeight: '700', color: '#0F172A', marginBottom: '4px' }}>Step 1: Unzip & Move to Applications</div>
-                    <span>Unzip <strong>Euphony-mac.zip</strong> and drag <strong>Euphony.app</strong> into your Mac's <code>/Applications</code> folder.</span>
-                  </div>
-
-                  <div style={{ background: '#F8FAFC', padding: '12px 14px', borderRadius: '12px' }}>
-                    <div style={{ fontWeight: '700', color: '#0F172A', marginBottom: '4px' }}>Step 2: The Control-Click Gatekeeper Bypass</div>
-                    <span>When macOS warns that the app cannot be opened: <strong>Right-Click (or hold Control and click)</strong> on <code>Euphony.app</code>, select <strong>"Open"</strong> from the menu, and then click <strong>"Open"</strong> on the dialog. macOS will permanently whitelist the app!</span>
-                  </div>
-
-                  <div style={{ background: '#F8FAFC', padding: '12px 14px', borderRadius: '12px' }}>
-                    <div style={{ fontWeight: '700', color: '#0F172A', marginBottom: '4px' }}>Alternative 1-Click: Safari "Add to Dock"</div>
-                    <span>Open Safari on your Mac, go to <strong>euphony-music.vercel.app</strong>, and click <strong>File ➔ Add to Dock</strong>. It runs as a native verified macOS app with 0 warnings!</span>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Windows Specific Content */}
-            {activePlatformModal.id === 'windows' && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', marginBottom: '24px' }}>
-                <div style={{ padding: '14px', borderRadius: '14px', background: 'rgba(0, 102, 255, 0.08)', border: '1px solid rgba(0, 102, 255, 0.2)', fontSize: '13px', color: '#1E293B', lineHeight: '1.5' }}>
-                  <strong>Windows SmartScreen Bypass:</strong> Because this is an official direct release outside the Microsoft Store, Windows Defender SmartScreen may display a warning.
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  <a
-                    href="/downloads/Euphony-Setup.exe"
-                    download="Euphony-Setup.exe"
-                    className="btn-primary"
-                    style={{ padding: '12px 18px', borderRadius: '12px', fontSize: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', textDecoration: 'none' }}
-                  >
-                    <Download size={16} /> Download Euphony-Setup.exe
-                  </a>
-                </div>
-
-                <div style={{ fontSize: '13px', color: '#334155', lineHeight: '1.5', background: '#F8FAFC', padding: '12px 14px', borderRadius: '12px' }}>
-                  <div style={{ fontWeight: '700', color: '#0F172A', marginBottom: '4px' }}>Bypass Instructions:</div>
-                  1. Run <strong>Euphony-Setup.exe</strong>.<br />
-                  2. If "Windows protected your PC" appears, click <strong>"More info"</strong>.<br />
-                  3. Click <strong>"Run anyway"</strong> to complete installation and launch Euphony!
-                </div>
-              </div>
-            )}
+            </div>
 
             <button
               onClick={() => { setActivePlatformModal(null); handleOpenWebPlayer(); }}
               className="btn-primary"
               style={{ width: '100%', padding: '14px', borderRadius: '14px', fontSize: '15px' }}
             >
-              Open Web Player Online with Auto-Login →
+              Or Stream Online in Web Browser →
             </button>
           </div>
         </div>

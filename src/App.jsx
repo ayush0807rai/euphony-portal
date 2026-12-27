@@ -374,7 +374,7 @@ export default function App() {
                 )}
               </div>
             ) : (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <button
                   onClick={() => { setAuthDefaultTab('signin'); setAuthModalOpen(true); }}
                   style={{
@@ -384,7 +384,8 @@ export default function App() {
                     fontWeight: '700',
                     color: '#1E293B',
                     cursor: 'pointer',
-                    padding: '8px 16px'
+                    padding: '8px 12px',
+                    whiteSpace: 'nowrap'
                   }}
                 >
                   Log in
@@ -393,12 +394,13 @@ export default function App() {
                   onClick={() => { setAuthDefaultTab('signup'); setAuthModalOpen(true); }}
                   className="btn-primary"
                   style={{
-                    padding: '9px 20px',
+                    padding: '9px 18px',
                     borderRadius: '20px',
-                    fontSize: '14px'
+                    fontSize: '14px',
+                    whiteSpace: 'nowrap'
                   }}
                 >
-                  Sign up free
+                  Sign up
                 </button>
               </div>
             )}

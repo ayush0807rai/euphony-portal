@@ -1,12 +1,18 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, lazy, Suspense, useRef } from 'react';
 import {
-  Play, Download, ExternalLink, Smartphone, Monitor, Apple, Check,
+  Play, Download, ExternalLink, Smartphone, Monitor, Check,
   SlidersHorizontal, Sparkles, Layers, ShieldCheck, ChevronDown,
-  LogOut, User, Music, ArrowRight, CheckCircle2, QrCode, Copy,
-  Headphones, Disc, Flame, Star, Menu, X, Radio
+  LogOut, User, ArrowRight, CheckCircle2, Menu, X, Radio
 } from 'lucide-react';
-import { supabase } from './supabase';
-import AuthModal from './AuthModal';
+
+const AuthModal = lazy(() => import('./AuthModal'));
+let supabasePromise = null;
+const getSupabase = () => {
+  if (!supabasePromise) {
+    supabasePromise = import('./supabase').then((m) => m.supabase);
+  }
+  return supabasePromise;
+};
 
 const WEB_PLAYER_URL = 'https://euphony-music.vercel.app';
 
@@ -41,6 +47,7 @@ export default function App() {
 
   const buildWebPlayerSsoUrl = async () => {
     try {
+      const supabase = await getSupabase();
       let { data: { session } } = await supabase.auth.getSession();
       const nowSec = Math.round(Date.now() / 1000);
       if (session && (!session.expires_at || Number(session.expires_at) - nowSec < 120)) {
@@ -67,8 +74,12 @@ export default function App() {
     }
   };
 
-  // Listen for Supabase Auth state
+  const subscriptionRef = useRef(null);
+
+  // Listen for Supabase Auth state (deferred briefly unless returning from OAuth so first paint stays instant)
   useEffect(() => {
+    let active = true;
+
     const checkPendingSsoRedirect = async (session) => {
       if (!session?.user) return;
       try {
@@ -82,23 +93,48 @@ export default function App() {
       }
     };
 
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null);
-      if (session?.user) {
-        setAuthModalOpen(false);
-        checkPendingSsoRedirect(session);
-      }
-    });
+    const initAuth = async () => {
+      try {
+        const supabase = await getSupabase();
+        if (!active) return;
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-      if (session?.user) {
-        setAuthModalOpen(false);
-        checkPendingSsoRedirect(session);
-      }
-    });
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!active) return;
+        setUser(session?.user ?? null);
+        if (session?.user) {
+          setAuthModalOpen(false);
+          checkPendingSsoRedirect(session);
+        }
 
-    return () => subscription.unsubscribe();
+        const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+          if (!active) return;
+          setUser(nextSession?.user ?? null);
+          if (nextSession?.user) {
+            setAuthModalOpen(false);
+            checkPendingSsoRedirect(nextSession);
+          }
+        });
+        subscriptionRef.current = subscription;
+      } catch (e) {
+        console.warn("Auth init skipped:", e);
+      }
+    };
+
+    const hasAuthParams =
+      window.location.hash.includes('access_token=') ||
+      window.location.search.includes('code=');
+    let timerId = null;
+    if (hasAuthParams) {
+      initAuth();
+    } else {
+      timerId = window.setTimeout(initAuth, 50);
+    }
+
+    return () => {
+      active = false;
+      if (timerId !== null) window.clearTimeout(timerId);
+      subscriptionRef.current?.unsubscribe?.();
+    };
   }, []);
 
   // Prevent text selection and image dragging globally
@@ -158,7 +194,10 @@ export default function App() {
   };
 
   const handleSignOut = async () => {
-    await supabase.auth.signOut();
+    try {
+      const supabase = await getSupabase();
+      await supabase.auth.signOut();
+    } catch (_) {}
     setUser(null);
     setShowProfileMenu(false);
   };
@@ -1030,32 +1069,34 @@ export default function App() {
       </footer>
 
       {/* ===================== AUTH MODAL ===================== */}
-      <AuthModal
-        isOpen={authModalOpen}
-        onClose={() => {
-          setAuthModalOpen(false);
-          setRedirectAfterLogin(false);
-          try { sessionStorage.removeItem('euphony_sso_redirect'); } catch (_) {}
-        }}
-        defaultTab={authDefaultTab}
-        redirectAfterLogin={redirectAfterLogin}
-        onBeforeOAuth={() => {
-          if (redirectAfterLogin) {
-            try { sessionStorage.setItem('euphony_sso_redirect', '1'); } catch (_) {}
-          }
-        }}
-        onSkipToWebPlayer={handleDirectWebPlayerSkip}
-        onAuthSuccess={async (authedUser) => {
-          setUser(authedUser);
-          setAuthModalOpen(false);
-          if (redirectAfterLogin) {
+      <Suspense fallback={null}>
+        <AuthModal
+          isOpen={authModalOpen}
+          onClose={() => {
+            setAuthModalOpen(false);
             setRedirectAfterLogin(false);
             try { sessionStorage.removeItem('euphony_sso_redirect'); } catch (_) {}
-            const ssoUrl = await buildWebPlayerSsoUrl();
-            launchWebPlayerUrl(ssoUrl, true);
-          }
-        }}
-      />
+          }}
+          defaultTab={authDefaultTab}
+          redirectAfterLogin={redirectAfterLogin}
+          onBeforeOAuth={() => {
+            if (redirectAfterLogin) {
+              try { sessionStorage.setItem('euphony_sso_redirect', '1'); } catch (_) {}
+            }
+          }}
+          onSkipToWebPlayer={handleDirectWebPlayerSkip}
+          onAuthSuccess={async (authedUser) => {
+            setUser(authedUser);
+            setAuthModalOpen(false);
+            if (redirectAfterLogin) {
+              setRedirectAfterLogin(false);
+              try { sessionStorage.removeItem('euphony_sso_redirect'); } catch (_) {}
+              const ssoUrl = await buildWebPlayerSsoUrl();
+              launchWebPlayerUrl(ssoUrl, true);
+            }
+          }}
+        />
+      </Suspense>
 
       {/* ===================== ANDROID INSTALL MODAL ===================== */}
       {activePlatformModal && (

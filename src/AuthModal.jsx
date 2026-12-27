@@ -1,14 +1,32 @@
-import React, { useState } from 'react';
-import { X, Mail, Lock, User, AlertCircle, CheckCircle2, Loader2, ArrowRight } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { X, Mail, Lock, Eye, EyeOff, AlertCircle, CheckCircle2, Loader2, ArrowRight, ExternalLink } from 'lucide-react';
 import { supabase } from './supabase';
 
-export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab = 'signin', onRedirectToWebPlayer }) {
+export default function AuthModal({
+  isOpen,
+  onClose,
+  onAuthSuccess,
+  defaultTab = 'signin',
+  redirectAfterLogin = false,
+  onBeforeOAuth,
+  onSkipToWebPlayer
+}) {
   const [tab, setTab] = useState(defaultTab); // 'signin' | 'signup' | 'forgot'
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
+
+  useEffect(() => {
+    if (isOpen) {
+      setTab(defaultTab);
+      setShowPassword(false);
+      setErrorMsg('');
+      setSuccessMsg('');
+    }
+  }, [isOpen, defaultTab]);
 
   if (!isOpen) return null;
 
@@ -64,6 +82,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
     setLoading(true);
 
     try {
+      if (onBeforeOAuth) onBeforeOAuth();
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
@@ -150,8 +169,12 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
             {tab === 'forgot' && 'Reset your password'}
           </h2>
           <p style={{ fontSize: '14px', color: '#64748B' }}>
-            {tab === 'signin' && 'Sign in to access your library, playlists, and stem player.'}
-            {tab === 'signup' && 'Join free to sync listening history and stream without ads.'}
+            {tab === 'signin' && (redirectAfterLogin
+              ? 'Sign in here to launch Euphony Web seamlessly, or skip straight to the player.'
+              : 'Sign in to access your library, playlists, and stem player.')}
+            {tab === 'signup' && (redirectAfterLogin
+              ? 'Create an account to auto-login to Euphony Web, or skip straight to the player.'
+              : 'Join free to sync listening history and stream without ads.')}
             {tab === 'forgot' && "Enter your account email and we'll send a recovery link."}
           </p>
         </div>
@@ -302,7 +325,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
               <div style={{ position: 'relative' }}>
                 <Lock size={18} color="#94A3B8" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)' }} />
                 <input
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   required
                   value={password}
                   onChange={e => setPassword(e.target.value)}
@@ -310,7 +333,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
                   minLength={6}
                   style={{
                     width: '100%',
-                    padding: '12px 14px 12px 42px',
+                    padding: '12px 44px 12px 42px',
                     borderRadius: '12px',
                     border: '1px solid #CBD5E1',
                     fontSize: '14px',
@@ -321,6 +344,27 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
                   onFocus={e => { e.target.style.borderColor = '#0066FF'; e.target.style.boxShadow = '0 0 0 3px rgba(0, 102, 255, 0.15)'; }}
                   onBlur={e => { e.target.style.borderColor = '#CBD5E1'; e.target.style.boxShadow = 'none'; }}
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(prev => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  style={{
+                    position: 'absolute',
+                    right: '10px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    background: 'none',
+                    border: 'none',
+                    padding: '4px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: '#64748B',
+                    cursor: 'pointer'
+                  }}
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
               </div>
             </div>
           )}
@@ -407,6 +451,45 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
               </svg>
               <span>Continue with Google</span>
             </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (onSkipToWebPlayer) {
+                  onSkipToWebPlayer();
+                } else {
+                  window.open('https://euphony-music.vercel.app', '_blank', 'noopener,noreferrer');
+                }
+              }}
+              style={{
+                width: '100%',
+                marginTop: '12px',
+                padding: '12px 14px',
+                borderRadius: '14px',
+                backgroundColor: '#F8FAFC',
+                border: '1px dashed #93C5FD',
+                color: '#0066FF',
+                fontWeight: '700',
+                fontSize: '13.5px',
+                cursor: 'pointer',
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                gap: '8px',
+                transition: 'all 0.2s ease'
+              }}
+              onMouseOver={e => {
+                e.currentTarget.style.backgroundColor = '#EFF6FF';
+                e.currentTarget.style.borderColor = '#0066FF';
+              }}
+              onMouseOut={e => {
+                e.currentTarget.style.backgroundColor = '#F8FAFC';
+                e.currentTarget.style.borderColor = '#93C5FD';
+              }}
+            >
+              <span>Skip &amp; Sign In / Sign Up directly on Euphony Web</span>
+              <ExternalLink size={15} />
+            </button>
           </>
         )}
 
@@ -430,7 +513,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
         )}
 
         <div style={{ marginTop: '24px', textAlign: 'center', fontSize: '12px', color: '#94A3B8', lineHeight: '1.5' }}>
-          By continuing, you agree to Euphony's Terms and Privacy Policy. Account credentials sync automatically across Web, Windows, Mac, Android, and iOS.
+          By continuing, you agree to Euphony's Terms and Privacy Policy. Account credentials sync automatically across Web Streaming (PC &amp; Mobile) and Android Mobile APK.
         </div>
       </div>
     </div>

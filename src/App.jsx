@@ -30,12 +30,51 @@ export default function App() {
     return { os: 'windows', label: 'Windows', icon: Monitor };
   }, []);
 
+  const buildWebPlayerSsoUrl = async () => {
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session?.access_token && session?.refresh_token) {
+        return `${WEB_PLAYER_URL}/#access_token=${encodeURIComponent(session.access_token)}&refresh_token=${encodeURIComponent(session.refresh_token)}&token_type=bearer`;
+      }
+    } catch (e) {
+      console.warn("Could not retrieve session tokens for SSO:", e);
+    }
+    return WEB_PLAYER_URL;
+  };
+
+  const launchWebPlayerUrl = (url, sameTab = false) => {
+    if (sameTab) {
+      window.location.assign(url);
+      return;
+    }
+    const win = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!win) {
+      window.location.assign(url);
+    }
+  };
+
   // Listen for Supabase Auth state
   useEffect(() => {
+    const checkPendingSsoRedirect = async (session) => {
+      if (!session?.user) return;
+      try {
+        if (sessionStorage.getItem('euphony_sso_redirect') === '1') {
+          sessionStorage.removeItem('euphony_sso_redirect');
+          const ssoUrl = session?.access_token && session?.refresh_token
+            ? `${WEB_PLAYER_URL}/#access_token=${encodeURIComponent(session.access_token)}&refresh_token=${encodeURIComponent(session.refresh_token)}&token_type=bearer`
+            : WEB_PLAYER_URL;
+          launchWebPlayerUrl(ssoUrl, true);
+        }
+      } catch (e) {
+        console.warn("Pending SSO redirect check skipped:", e);
+      }
+    };
+
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
       if (session?.user) {
         setAuthModalOpen(false);
+        checkPendingSsoRedirect(session);
       }
     });
 
@@ -43,6 +82,7 @@ export default function App() {
       setUser(session?.user ?? null);
       if (session?.user) {
         setAuthModalOpen(false);
+        checkPendingSsoRedirect(session);
       }
     });
 
@@ -83,7 +123,7 @@ export default function App() {
     };
   }, []);
 
-  // Handle open web player (with seamless cross-domain SSO)
+  // Handle open web player (with seamless cross-domain SSO or optional direct skip)
   const handleOpenWebPlayer = async () => {
     if (!user) {
       setRedirectAfterLogin(true);
@@ -92,17 +132,17 @@ export default function App() {
       return;
     }
 
+    const ssoUrl = await buildWebPlayerSsoUrl();
+    launchWebPlayerUrl(ssoUrl);
+  };
+
+  const handleDirectWebPlayerSkip = () => {
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session?.access_token && session?.refresh_token) {
-        const ssoUrl = `${WEB_PLAYER_URL}/#access_token=${encodeURIComponent(session.access_token)}&refresh_token=${encodeURIComponent(session.refresh_token)}&token_type=bearer`;
-        window.open(ssoUrl, '_blank', 'noopener,noreferrer');
-        return;
-      }
-    } catch (e) {
-      console.warn("Could not retrieve session tokens for SSO:", e);
-    }
-    window.open(WEB_PLAYER_URL, '_blank', 'noopener,noreferrer');
+      sessionStorage.removeItem('euphony_sso_redirect');
+    } catch (_) {}
+    setAuthModalOpen(false);
+    setRedirectAfterLogin(false);
+    launchWebPlayerUrl(WEB_PLAYER_URL);
   };
 
   const handleSignOut = async () => {
@@ -544,6 +584,20 @@ export default function App() {
               <Sparkles size={16} color="#F59E0B" /> Studio AI stem separator
             </span>
           </div>
+
+          {!user && (
+            <div style={{ marginTop: '14px', fontSize: '13px', color: '#64748B' }}>
+              Prefer to skip portal login?{' '}
+              <a
+                href={WEB_PLAYER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: '#0066FF', fontWeight: '700', textDecoration: 'underline' }}
+              >
+                Sign in or sign up directly on euphony-music.vercel.app →
+              </a>
+            </div>
+          )}
         </div>
       </section>
 
@@ -969,24 +1023,24 @@ export default function App() {
         onClose={() => {
           setAuthModalOpen(false);
           setRedirectAfterLogin(false);
+          try { sessionStorage.removeItem('euphony_sso_redirect'); } catch (_) {}
         }}
         defaultTab={authDefaultTab}
+        redirectAfterLogin={redirectAfterLogin}
+        onBeforeOAuth={() => {
+          if (redirectAfterLogin) {
+            try { sessionStorage.setItem('euphony_sso_redirect', '1'); } catch (_) {}
+          }
+        }}
+        onSkipToWebPlayer={handleDirectWebPlayerSkip}
         onAuthSuccess={async (authedUser) => {
           setUser(authedUser);
           setAuthModalOpen(false);
           if (redirectAfterLogin) {
             setRedirectAfterLogin(false);
-            try {
-              const { data: { session } } = await supabase.auth.getSession();
-              if (session?.access_token && session?.refresh_token) {
-                const ssoUrl = `${WEB_PLAYER_URL}/#access_token=${encodeURIComponent(session.access_token)}&refresh_token=${encodeURIComponent(session.refresh_token)}&token_type=bearer`;
-                window.open(ssoUrl, '_blank', 'noopener,noreferrer');
-                return;
-              }
-            } catch (e) {
-              console.warn("Could not retrieve session for SSO:", e);
-            }
-            window.open(WEB_PLAYER_URL, '_blank', 'noopener,noreferrer');
+            try { sessionStorage.removeItem('euphony_sso_redirect'); } catch (_) {}
+            const ssoUrl = await buildWebPlayerSsoUrl();
+            launchWebPlayerUrl(ssoUrl, true);
           }
         }}
       />

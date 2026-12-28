@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Mail, Lock, Eye, EyeOff, AlertCircle, CheckCircle2, Loader2, ArrowRight, ExternalLink } from 'lucide-react';
 import { supabase } from './supabase';
+import SpecularButton from './components/SpecularButton';
 
 export default function AuthModal({
   isOpen,
@@ -373,20 +374,22 @@ export default function AuthModal({
             </div>
           )}
 
-          <button
+          <SpecularButton
             type="submit"
             disabled={loading}
-            className="btn-primary"
+            size="md"
+            radius={14}
+            tint="#2563EB"
+            tintOpacity={0.88}
+            lineColor="#BAE6FD"
+            baseColor="#1D4ED8"
+            textColor="#FFFFFF"
+            blur={8}
             style={{
               width: '100%',
               padding: '14px',
-              borderRadius: '14px',
               fontSize: '15px',
               fontWeight: '700',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '8px',
               marginTop: '8px',
               opacity: loading ? 0.8 : 1
             }}
@@ -406,7 +409,7 @@ export default function AuthModal({
                 <ArrowRight size={16} />
               </>
             )}
-          </button>
+          </SpecularButton>
         </form>
 
         {tab !== 'forgot' && (
@@ -417,34 +420,23 @@ export default function AuthModal({
               <div style={{ flex: 1, height: '1px', backgroundColor: 'rgba(148, 163, 184, 0.2)' }} />
             </div>
 
-            <button
+            <SpecularButton
               type="button"
               onClick={handleGoogleLogin}
               disabled={loading}
+              size="md"
+              radius={14}
+              tint="#94A3B8"
+              tintOpacity={0.09}
+              lineColor="#7DD3FC"
+              baseColor="#475569"
+              textColor="#F8FAFC"
+              blur={10}
               style={{
                 width: '100%',
                 padding: '13px',
-                borderRadius: '14px',
-                backgroundColor: '#1E293B',
-                border: '1px solid rgba(148, 163, 184, 0.28)',
-                color: '#F8FAFC',
                 fontWeight: '700',
-                fontSize: '14px',
-                cursor: 'pointer',
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                gap: '10px',
-                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.25)',
-                transition: 'all 0.2s ease'
-              }}
-              onMouseOver={e => {
-                e.currentTarget.style.backgroundColor = '#283548';
-                e.currentTarget.style.borderColor = 'rgba(148, 163, 184, 0.45)';
-              }}
-              onMouseOut={e => {
-                e.currentTarget.style.backgroundColor = '#1E293B';
-                e.currentTarget.style.borderColor = 'rgba(148, 163, 184, 0.28)';
+                fontSize: '14px'
               }}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -454,7 +446,7 @@ export default function AuthModal({
                 <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
               </svg>
               <span>Continue with Google</span>
-            </button>
+            </SpecularButton>
 
             <button
               type="button"

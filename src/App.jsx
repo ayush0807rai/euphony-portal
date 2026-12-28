@@ -6,6 +6,7 @@ import {
   AudioWaveform, Users, Award, BarChart3, Music2
 } from 'lucide-react';
 import GhostFibers from './components/GhostFibers';
+import SpecularButton from './components/SpecularButton';
 import BlurText from './components/BlurText';
 import GradientText from './components/GradientText';
 import SpotlightCard from './components/SpotlightCard';
@@ -235,17 +236,23 @@ export default function App() {
   return (
     <ClickSpark sparkColor="#38BDF8" sparkSize={11} sparkRadius={22} sparkCount={8} duration={420}>
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative', background: '#060913', color: '#E2E8F0' }}>
-      {/* React Bits Ghost Fibers Ambient Dark Background */}
+      {/* React Bits Ghost Fibers WebGL2 Background */}
       <GhostFibers
-        baseColor="#060913"
-        glowColor="#2563EB"
-        secondaryColor="#7C3AED"
-        lineColor="#BAE6FD"
-        speed={0.42}
-        twist={1.15}
-        depthOfField={0.82}
-        grain={0.03}
-        brightness={0.95}
+        glowColor="#3b82f6"
+        secondaryColor="#7c3aed"
+        lineColor="#e0f2fe"
+        speed={0.48}
+        threads={66}
+        density={0.9}
+        depthOfField={0.85}
+        particles={0.45}
+        glow={0.85}
+        brightness={1}
+        vignette={0.28}
+        grain={0.05}
+        hoverEffect="focus"
+        pulseOnClick={true}
+        style={{ position: 'fixed', inset: 0, width: '100%', height: '100%', zIndex: 0, pointerEvents: 'none' }}
       />
 
       {/* ===================== TOP NAVIGATION ===================== */}
@@ -413,18 +420,26 @@ export default function App() {
                 >
                   Log in
                 </button>
-                <button
+                <SpecularButton
                   onClick={() => { setAuthDefaultTab('signup'); setAuthModalOpen(true); }}
-                  className="btn-primary"
+                  size="sm"
+                  radius={20}
+                  tint="#2563EB"
+                  tintOpacity={0.88}
+                  lineColor="#BAE6FD"
+                  baseColor="#1D4ED8"
+                  textColor="#FFFFFF"
+                  blur={8}
+                  glow={1.1}
                   style={{
                     padding: '9px 18px',
-                    borderRadius: '20px',
                     fontSize: '14px',
+                    fontWeight: '700',
                     whiteSpace: 'nowrap'
                   }}
                 >
                   Sign up
-                </button>
+                </SpecularButton>
               </div>
             )}
 
@@ -470,13 +485,20 @@ export default function App() {
             <a href="#choice" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '15px', fontWeight: '600', color: '#E2E8F0' }}>Overview</a>
             <a href="#why-euphony" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '15px', fontWeight: '600', color: '#E2E8F0' }}>Why Euphony?</a>
             <a href="#download" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '15px', fontWeight: '600', color: '#E2E8F0' }}>Android APK</a>
-            <button
+            <SpecularButton
               onClick={() => { setMobileMenuOpen(false); handleOpenWebPlayer(); }}
-              className="btn-primary"
-              style={{ padding: '12px', borderRadius: '12px', fontSize: '14px', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+              size="md"
+              radius={12}
+              tint="#2563EB"
+              tintOpacity={0.88}
+              lineColor="#BAE6FD"
+              baseColor="#1D4ED8"
+              textColor="#FFFFFF"
+              blur={8}
+              style={{ padding: '12px', fontSize: '14px', fontWeight: '700', width: '100%' }}
             >
               <Play size={16} /> Open Web Player
-            </button>
+            </SpecularButton>
           </div>
         )}
       </header>
@@ -553,78 +575,98 @@ export default function App() {
           }}>
             {isAndroid ? (
               <>
-                <a
+                <SpecularButton
                   href={androidPlatform.downloadUrl}
                   download={androidPlatform.filename}
                   onClick={() => setActivePlatformModal(androidPlatform)}
-                  className="btn-primary"
+                  size="lg"
+                  radius={30}
+                  tint="#2563EB"
+                  tintOpacity={0.88}
+                  lineColor="#BAE6FD"
+                  baseColor="#1D4ED8"
+                  textColor="#FFFFFF"
+                  blur={10}
+                  glow={1.2}
+                  autoAnimate={true}
                   style={{
                     padding: '16px 32px',
-                    borderRadius: '30px',
                     fontSize: '16px',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    textDecoration: 'none',
+                    fontWeight: '700',
                     boxShadow: '0 8px 28px rgba(37, 99, 235, 0.45)'
                   }}
                 >
                   <Download size={18} color="#FFFFFF" />
                   <span>Download Android App (.apk)</span>
-                </a>
+                </SpecularButton>
 
-                <button
+                <SpecularButton
                   onClick={handleOpenWebPlayer}
-                  className="btn-secondary"
+                  size="lg"
+                  radius={30}
+                  tint="#94A3B8"
+                  tintOpacity={0.08}
+                  lineColor="#7DD3FC"
+                  baseColor="#475569"
+                  textColor="#F1F5F9"
+                  blur={12}
+                  glow={1}
                   style={{
                     padding: '16px 28px',
-                    borderRadius: '30px',
                     fontSize: '16px',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '10px'
+                    fontWeight: '600'
                   }}
                 >
                   <Play size={18} fill="#38BDF8" color="#38BDF8" />
                   <span>Stream in Web Browser</span>
-                </button>
+                </SpecularButton>
               </>
             ) : (
               <>
-                <button
+                <SpecularButton
                   onClick={handleOpenWebPlayer}
-                  className="btn-primary"
+                  size="lg"
+                  radius={30}
+                  tint="#2563EB"
+                  tintOpacity={0.88}
+                  lineColor="#BAE6FD"
+                  baseColor="#1D4ED8"
+                  textColor="#FFFFFF"
+                  blur={10}
+                  glow={1.2}
+                  autoAnimate={true}
                   style={{
                     padding: '16px 32px',
-                    borderRadius: '30px',
                     fontSize: '16px',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '10px',
+                    fontWeight: '700',
                     boxShadow: '0 8px 28px rgba(37, 99, 235, 0.45)'
                   }}
                 >
                   <Play size={18} fill="#FFFFFF" color="#FFFFFF" />
                   <span>Stream in Web Browser</span>
-                </button>
+                </SpecularButton>
 
-                <a
+                <SpecularButton
                   href={androidPlatform.downloadUrl}
                   download={androidPlatform.filename}
-                  className="btn-secondary"
+                  size="lg"
+                  radius={30}
+                  tint="#94A3B8"
+                  tintOpacity={0.08}
+                  lineColor="#7DD3FC"
+                  baseColor="#475569"
+                  textColor="#F1F5F9"
+                  blur={12}
+                  glow={1}
                   style={{
                     padding: '16px 28px',
-                    borderRadius: '30px',
                     fontSize: '16px',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    textDecoration: 'none'
+                    fontWeight: '600'
                   }}
                 >
                   <Download size={18} color="#38BDF8" />
                   <span>Download Android .apk</span>
-                </a>
+                </SpecularButton>
               </>
             )}
           </div>
@@ -704,23 +746,26 @@ export default function App() {
                   <Check size={16} color="#38BDF8" /> Synced listening history &amp; favorites
                 </li>
               </ul>
-              <button
+              <SpecularButton
                 onClick={handleOpenWebPlayer}
-                className="btn-primary"
+                size="md"
+                radius={14}
+                tint="#2563EB"
+                tintOpacity={0.86}
+                lineColor="#BAE6FD"
+                baseColor="#1D4ED8"
+                textColor="#FFFFFF"
+                blur={8}
                 style={{
                   width: '100%',
                   padding: '14px',
-                  borderRadius: '14px',
                   fontSize: '15px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '8px'
+                  fontWeight: '700'
                 }}
               >
                 <span>Continue on Web Player</span>
                 <ArrowRight size={16} />
-              </button>
+              </SpecularButton>
             </SpotlightCard>
             </AnimatedContent>
 
@@ -753,25 +798,28 @@ export default function App() {
                   <Check size={16} color="#34D399" /> Exclusively for Android mobile (7.0+)
                 </li>
               </ul>
-              <a
+              <SpecularButton
                 href={androidPlatform.downloadUrl}
                 download={androidPlatform.filename}
                 onClick={() => setActivePlatformModal(androidPlatform)}
-                className="btn-primary"
+                size="md"
+                radius={14}
+                tint="#2563EB"
+                tintOpacity={0.86}
+                lineColor="#C4B5FD"
+                baseColor="#4338CA"
+                textColor="#FFFFFF"
+                blur={8}
                 style={{
                   width: '100%',
                   padding: '14px',
-                  borderRadius: '14px',
                   fontSize: '15px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '8px'
+                  fontWeight: '700'
                 }}
               >
                 <span>Download Android .apk ({androidPlatform.size})</span>
                 <Download size={16} />
-              </a>
+              </SpecularButton>
             </SpotlightCard>
             </AnimatedContent>
 
@@ -908,22 +956,26 @@ export default function App() {
                     Filter and play curated mood channels in one tap—or customize mood tags per track so your queue always matches the moment.
                   </p>
                 </div>
-                <button
+                <SpecularButton
                   onClick={handleOpenWebPlayer}
-                  className="btn-primary"
+                  size="sm"
+                  radius={14}
+                  tint="#2563EB"
+                  tintOpacity={0.85}
+                  lineColor="#BAE6FD"
+                  baseColor="#1D4ED8"
+                  textColor="#FFFFFF"
+                  blur={8}
                   style={{
                     padding: '12px 20px',
-                    borderRadius: '14px',
                     fontSize: '13.5px',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '8px',
+                    fontWeight: '700',
                     whiteSpace: 'nowrap'
                   }}
                 >
                   <span>Try Mood Queues</span>
                   <ArrowRight size={15} />
-                </button>
+                </SpecularButton>
               </div>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
@@ -1047,21 +1099,25 @@ export default function App() {
               <span>Instant Web App</span>
             </div>
 
-            <button
+            <SpecularButton
               onClick={handleOpenWebPlayer}
-              className="btn-primary"
+              size="md"
+              radius={12}
+              tint="#2563EB"
+              tintOpacity={0.86}
+              lineColor="#BAE6FD"
+              baseColor="#1D4ED8"
+              textColor="#FFFFFF"
+              blur={8}
               style={{
+                width: '100%',
                 padding: '12px',
-                borderRadius: '12px',
                 fontSize: '14px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px'
+                fontWeight: '700'
               }}
             >
               <Play size={16} /> Open Web Player
-            </button>
+            </SpecularButton>
           </SpotlightCard>
           </div>
           </AnimatedContent>
@@ -1133,37 +1189,45 @@ export default function App() {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <a
+              <SpecularButton
                 href={androidPlatform.downloadUrl}
                 download={androidPlatform.filename}
-                className="btn-primary"
+                size="md"
+                radius={12}
+                tint="#2563EB"
+                tintOpacity={0.86}
+                lineColor="#BAE6FD"
+                baseColor="#1D4ED8"
+                textColor="#FFFFFF"
+                blur={8}
                 style={{
+                  width: '100%',
                   padding: '12px',
-                  borderRadius: '12px',
                   fontSize: '14px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '8px'
+                  fontWeight: '700'
                 }}
               >
                 <Download size={16} /> Download .apk ({androidPlatform.size})
-              </a>
-              <button
+              </SpecularButton>
+              <SpecularButton
                 onClick={() => setActivePlatformModal(androidPlatform)}
-                className="btn-secondary"
+                size="sm"
+                radius={12}
+                tint="#94A3B8"
+                tintOpacity={0.08}
+                lineColor="#7DD3FC"
+                baseColor="#475569"
+                textColor="#F1F5F9"
+                blur={10}
                 style={{
+                  width: '100%',
                   padding: '10px',
-                  borderRadius: '12px',
                   fontSize: '12px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px'
+                  fontWeight: '600'
                 }}
               >
                 <Smartphone size={14} /> Android APK Install Guide
-              </button>
+              </SpecularButton>
             </div>
           </SpotlightCard>
           </div>
@@ -1336,14 +1400,21 @@ export default function App() {
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                <a
+                <SpecularButton
                   href="/downloads/Euphony.apk"
                   download="Euphony.apk"
-                  className="btn-primary"
-                  style={{ padding: '12px 18px', borderRadius: '12px', fontSize: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', textDecoration: 'none', background: 'linear-gradient(135deg, #10B981, #059669)' }}
+                  size="md"
+                  radius={12}
+                  tint="#059669"
+                  tintOpacity={0.88}
+                  lineColor="#A7F3D0"
+                  baseColor="#047857"
+                  textColor="#FFFFFF"
+                  blur={8}
+                  style={{ width: '100%', padding: '12px 18px', fontSize: '14px', fontWeight: '700' }}
                 >
                   <Download size={16} /> Download Euphony.apk ({androidPlatform.size})
-                </a>
+                </SpecularButton>
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', color: '#CBD5E1', lineHeight: '1.5' }}>
@@ -1364,13 +1435,20 @@ export default function App() {
               </div>
             </div>
 
-            <button
+            <SpecularButton
               onClick={() => { setActivePlatformModal(null); handleOpenWebPlayer(); }}
-              className="btn-primary"
-              style={{ width: '100%', padding: '14px', borderRadius: '14px', fontSize: '15px' }}
+              size="md"
+              radius={14}
+              tint="#2563EB"
+              tintOpacity={0.86}
+              lineColor="#BAE6FD"
+              baseColor="#1D4ED8"
+              textColor="#FFFFFF"
+              blur={8}
+              style={{ width: '100%', padding: '14px', fontSize: '15px', fontWeight: '700' }}
             >
               Or Stream Online in Web Browser →
-            </button>
+            </SpecularButton>
           </div>
         </div>
       )}

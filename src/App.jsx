@@ -10,7 +10,7 @@ import SpecularButton from './components/SpecularButton';
 import BlurText from './components/BlurText';
 import GradientText from './components/GradientText';
 import SpotlightCard from './components/SpotlightCard';
-import ClickSpark from './components/ClickSpark';
+import ClickRipple from './components/ClickRipple';
 import AnimatedContent from './components/AnimatedContent';
 import GradualBlur from './components/GradualBlur';
 
@@ -235,7 +235,7 @@ export default function App() {
   };
 
   return (
-    <ClickSpark sparkColor="#38BDF8" sparkSize={11} sparkRadius={22} sparkCount={8} duration={420}>
+    <ClickRipple color="rgba(186, 230, 253, 0.28)" glowColor="rgba(56, 189, 248, 0.08)" maxRadius={20} duration={340}>
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative', background: '#060913', color: '#E2E8F0' }}>
       {/* React Bits Ghost Fibers WebGL2 Background */}
       <GhostFibers
@@ -1496,6 +1496,6 @@ export default function App() {
         }
       `}</style>
     </div>
-    </ClickSpark>
+    </ClickRipple>
   );
 }

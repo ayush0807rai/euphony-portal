@@ -2,9 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 
 export default function AnimatedContent({
   children,
+  distance = 40,
+  direction = 'vertical',
+  reverse = false,
+  duration = 0.65,
+  initialOpacity = 0,
+  animateOpacity = true,
+  scale = 0.96,
+  blur = 4,
+  threshold = 0.08,
   delay = 0,
-  distance = 22,
-  duration = 0.55,
+  disappearAfter = 0,
   className = '',
   style = {}
 }) {
@@ -13,26 +21,43 @@ export default function AnimatedContent({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el) return undefined;
+
+    let disappearTimer = null;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setVisible(true);
           observer.disconnect();
+          if (disappearAfter > 0) {
+            disappearTimer = window.setTimeout(() => setVisible(false), delay + disappearAfter * 1000);
+          }
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+      { threshold, rootMargin: '0px 0px -24px 0px' }
     );
+
     observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      observer.disconnect();
+      if (disappearTimer) window.clearTimeout(disappearTimer);
+    };
+  }, [threshold, delay, disappearAfter]);
+
+  const offset = reverse ? -distance : distance;
+  const tx = direction === 'horizontal' ? `${offset}px` : '0px';
+  const ty = direction === 'vertical' ? `${offset}px` : '0px';
 
   return (
     <div
       ref={ref}
       className={`rb-animated-content ${visible ? 'is-visible' : ''} ${className}`}
       style={{
-        '--rb-distance': `${distance}px`,
+        '--rb-tx': tx,
+        '--rb-ty': ty,
+        '--rb-scale': scale,
+        '--rb-blur': `${blur}px`,
+        '--rb-initial-opacity': animateOpacity ? initialOpacity : 1,
         '--rb-duration': `${duration}s`,
         '--rb-delay': `${delay}ms`,
         ...style

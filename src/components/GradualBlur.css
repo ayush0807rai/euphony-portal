@@ -1,0 +1,52 @@
+.gradual-blur {
+  position: absolute;
+  pointer-events: none;
+  z-index: var(--gb-z, 20);
+  overflow: hidden;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gradual-blur--page {
+  position: fixed;
+}
+
+.gradual-blur--bottom {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--gb-size, 5.5rem);
+}
+
+.gradual-blur--top {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--gb-size, 5.5rem);
+}
+
+.gradual-blur--left {
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: var(--gb-size, 5.5rem);
+}
+
+.gradual-blur--right {
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: var(--gb-size, 5.5rem);
+}
+
+.gradual-blur__layer,
+.gradual-blur__tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradual-blur {
+    transition: none;
+  }
+}

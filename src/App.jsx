@@ -12,6 +12,7 @@ import GradientText from './components/GradientText';
 import SpotlightCard from './components/SpotlightCard';
 import ClickSpark from './components/ClickSpark';
 import AnimatedContent from './components/AnimatedContent';
+import GradualBlur from './components/GradualBlur';
 
 const AuthModal = lazy(() => import('./AuthModal'));
 let supabasePromise = null;
@@ -705,18 +706,32 @@ export default function App() {
             </div>
           )}
         </div>
+
+        {/* Gradual Blur transition along the bottom edge of the Hero */}
+        <GradualBlur
+          position="bottom"
+          target="parent"
+          height="5rem"
+          strength={1.8}
+          divCount={6}
+          exponential={true}
+          color="rgba(6, 9, 19, 0.72)"
+          zIndex={2}
+        />
       </section>
 
       {/* ===================== SPOTIFY-STYLE CHOICE SECTION ===================== */}
       <section id="choice" style={{ position: 'relative', zIndex: 1, padding: '70px 24px', maxWidth: '1100px', margin: '0 auto', width: '100%' }}>
-        <div style={{ textAlign: 'center', marginBottom: '48px' }}>
-          <h2 style={{ fontSize: '32px', fontWeight: '800', color: '#F8FAFC', letterSpacing: '-0.5px', marginBottom: '12px' }}>
-            Choose how you want to listen
-          </h2>
+        <AnimatedContent distance={32} duration={0.6} blur={4}>
+          <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+            <h2 style={{ fontSize: '32px', fontWeight: '800', color: '#F8FAFC', letterSpacing: '-0.5px', marginBottom: '12px' }}>
+              Choose how you want to listen
+            </h2>
             <p style={{ fontSize: '16px', color: '#94A3B8', maxWidth: '580px', margin: '0 auto' }}>
               Enjoy the full Euphony studio suite instantly in your PC or mobile browser, or install the standalone Android APK on Android phones.
             </p>
           </div>
+        </AnimatedContent>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
             
@@ -829,15 +844,17 @@ export default function App() {
       {/* ===================== WHY EUPHONY? (FULL FEATURE SHOWCASE) ===================== */}
       <section id="why-euphony" style={{ position: 'relative', zIndex: 1, padding: '80px 24px', background: 'rgba(11, 17, 32, 0.58)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', borderTop: '1px solid rgba(148, 163, 184, 0.12)', borderBottom: '1px solid rgba(148, 163, 184, 0.12)' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
-            <span style={{ fontSize: '13px', fontWeight: '800', color: '#38BDF8', textTransform: 'uppercase', letterSpacing: '1px' }}>Pure Sound. No Compromises.</span>
-            <h2 style={{ fontSize: '36px', fontWeight: '800', color: '#F8FAFC', letterSpacing: '-0.8px', marginTop: '8px', marginBottom: '12px' }}>
-              Why choose Euphony?
-            </h2>
-            <p style={{ fontSize: '16px', color: '#94A3B8', maxWidth: '640px', margin: '0 auto' }}>
-              Everything built into Euphony—from real-time 4-stem mixing and seamless crossfades to live Jam rooms, annual Wrapped stories, deep stats, and mood-based music queues.
-            </p>
-          </div>
+          <AnimatedContent distance={32} duration={0.6} blur={4}>
+            <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+              <span style={{ fontSize: '13px', fontWeight: '800', color: '#38BDF8', textTransform: 'uppercase', letterSpacing: '1px' }}>Pure Sound. No Compromises.</span>
+              <h2 style={{ fontSize: '36px', fontWeight: '800', color: '#F8FAFC', letterSpacing: '-0.8px', marginTop: '8px', marginBottom: '12px' }}>
+                Why choose Euphony?
+              </h2>
+              <p style={{ fontSize: '16px', color: '#94A3B8', maxWidth: '640px', margin: '0 auto' }}>
+                Everything built into Euphony—from real-time 4-stem mixing and seamless crossfades to live Jam rooms, annual Wrapped stories, deep stats, and mood-based music queues.
+              </p>
+            </div>
+          </AnimatedContent>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(245px, 1fr))', gap: '24px' }}>
             {[
@@ -1021,15 +1038,17 @@ export default function App() {
 
       {/* ===================== STREAM OR DOWNLOAD EUPHONY (2 OPTIONS ONLY) ===================== */}
       <section id="download" style={{ position: 'relative', zIndex: 1, padding: '90px 24px', maxWidth: '860px', margin: '0 auto', width: '100%' }}>
-        <div style={{ textAlign: 'center', marginBottom: '56px' }}>
-          <span style={{ fontSize: '13px', fontWeight: '800', color: '#38BDF8', textTransform: 'uppercase', letterSpacing: '1px' }}>Universal Access</span>
-          <h2 style={{ fontSize: '36px', fontWeight: '800', color: '#F8FAFC', letterSpacing: '-0.8px', marginTop: '8px', marginBottom: '12px' }}>
-            Stream or Download Euphony
-          </h2>
-          <p style={{ fontSize: '16px', color: '#94A3B8', maxWidth: '600px', margin: '0 auto' }}>
-            Use Web Streaming on any PC or mobile browser, or download the standalone APK for Android mobile.
-          </p>
-        </div>
+        <AnimatedContent distance={32} duration={0.6} blur={4}>
+          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+            <span style={{ fontSize: '13px', fontWeight: '800', color: '#38BDF8', textTransform: 'uppercase', letterSpacing: '1px' }}>Universal Access</span>
+            <h2 style={{ fontSize: '36px', fontWeight: '800', color: '#F8FAFC', letterSpacing: '-0.8px', marginTop: '8px', marginBottom: '12px' }}>
+              Stream or Download Euphony
+            </h2>
+            <p style={{ fontSize: '16px', color: '#94A3B8', maxWidth: '600px', margin: '0 auto' }}>
+              Use Web Streaming on any PC or mobile browser, or download the standalone APK for Android mobile.
+            </p>
+          </div>
+        </AnimatedContent>
 
         {/* 2-Card Grid Only: Web Streaming (PC & Mobile) + Android APK */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
@@ -1452,6 +1471,18 @@ export default function App() {
           </div>
         </div>
       )}
+
+      {/* Global bottom viewport progressive blur (auto-fades near footer) */}
+      <GradualBlur
+        position="bottom"
+        target="page"
+        height="4.5rem"
+        strength={1.8}
+        divCount={6}
+        exponential={true}
+        color="rgba(6, 9, 19, 0.78)"
+        zIndex={45}
+      />
 
       {/* Media query styling for responsive header */}
       <style>{`

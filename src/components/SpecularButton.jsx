@@ -271,9 +271,14 @@ const SpecularButton = ({
     const view = { width: 1, height: 1, ratio: 1 };
     const pointer = { x: 0, y: 0, known: false };
     const state = { spot: 0, level: 0, press: 0, ready: false };
+    let cachedRect = null;
     let raf = 0;
     let last = 0;
     let visible = true;
+
+    const refreshRect = () => {
+      cachedRect = button.getBoundingClientRect();
+    };
 
     const toRgb = value => {
       if (colors.has(value)) return colors.get(value);
@@ -300,7 +305,8 @@ const SpecularButton = ({
 
     const aim = s => {
       if (!s.followMouse || s.disabled || !pointer.known) return null;
-      const rect = button.getBoundingClientRect();
+      const rect = cachedRect || button.getBoundingClientRect();
+      cachedRect = rect;
       const scale = rect.width / view.width || 1;
       const halfX = view.width / 2;
       const halfY = view.height / 2;
@@ -359,6 +365,10 @@ const SpecularButton = ({
       raf = 0;
       if (!visible) return;
       const s = settingsRef.current;
+      if (s.autoAnimate && last && now - last < 33) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
       const target = aim(s);
@@ -393,17 +403,27 @@ const SpecularButton = ({
       const box = entry?.borderBoxSize?.[0];
       view.width = Math.max(1, box ? box.inlineSize : button.offsetWidth);
       view.height = Math.max(1, box ? box.blockSize : button.offsetHeight);
-      view.ratio = Math.min(window.devicePixelRatio || 1, 3);
+      view.ratio = Math.min(window.devicePixelRatio || 1, 1.75);
       canvas.width = Math.max(1, Math.round((view.width + PAD * 2) * view.ratio));
       canvas.height = Math.max(1, Math.round((view.height + PAD * 2) * view.ratio));
+      refreshRect();
       if (state.ready) draw(settingsRef.current);
       wake();
     };
 
     const onPointerMove = event => {
+      const s = settingsRef.current;
+      if (!s.followMouse || !visible) return;
       pointer.x = event.clientX;
       pointer.y = event.clientY;
       pointer.known = true;
+      if (!s.autoAnimate && state.level <= s.idleIntensity + 0.002 && state.press <= 0.002) {
+        const rect = cachedRect || button.getBoundingClientRect();
+        cachedRect = rect;
+        const dx = Math.max(rect.left - pointer.x, 0, pointer.x - rect.right);
+        const dy = Math.max(rect.top - pointer.y, 0, pointer.y - rect.bottom);
+        if (dx * dx + dy * dy > s.proximity * s.proximity) return;
+      }
       wake();
     };
 
@@ -431,11 +451,13 @@ const SpecularButton = ({
     const intersection = new IntersectionObserver(entries => {
       visible = entries.some(entry => entry.isIntersecting);
       if (visible) {
+        refreshRect();
         last = 0;
         wake();
       }
     });
     intersection.observe(button);
+    window.addEventListener('scroll', refreshRect, { passive: true });
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerup', onPointerEnd, { passive: true });
     window.addEventListener('pointercancel', onPointerEnd, { passive: true });
@@ -449,6 +471,7 @@ const SpecularButton = ({
       wakeRef.current = null;
       resizeObserver.disconnect();
       intersection.disconnect();
+      window.removeEventListener('scroll', refreshRect);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerEnd);
       window.removeEventListener('pointercancel', onPointerEnd);
@@ -471,6 +494,7 @@ const SpecularButton = ({
       '--sb-tint-opacity': tintOpacity,
       '--sb-blur': `${blur}px`,
       '--sb-text-color': textColor,
+      ...(blur <= 0 ? { WebkitBackdropFilter: 'none', backdropFilter: 'none' } : {}),
       ...style
     },
     ...rest

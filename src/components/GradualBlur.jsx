@@ -53,12 +53,13 @@ export default function GradualBlur({
   const gradientDir = getDirection(position);
 
   const layers = useMemo(() => {
-    const count = Math.max(2, Math.min(10, Math.round(divCount)));
+    const count = Math.max(2, Math.min(8, Math.round(divCount)));
     return Array.from({ length: count }, (_, i) => {
       const progress = (i + 1) / count;
-      const blurPx = exponential
-        ? (Math.pow(2, progress * 3.1) * 0.45 * strength).toFixed(2)
-        : (progress * strength * 4).toFixed(2);
+      const rawBlur = exponential
+        ? Math.pow(2, progress * 2.8) * 0.42 * strength
+        : progress * strength * 3.6;
+      const blurPx = Math.min(12, rawBlur).toFixed(2);
       const startPct = Math.max(0, (i / count) * 100 - 8).toFixed(1);
       const midPct = Math.min(100, ((i + 0.65) / count) * 100).toFixed(1);
 

@@ -2,8 +2,7 @@ import { useEffect, useRef } from 'react';
 
 import './GhostFibers.css';
 
-const MAX_RENDER_DIM = 2400;
-const BLOOM_LEVELS = 5;
+const MAX_RENDER_DIM = 1920;
 const INTRO_SECONDS = 2.6;
 const CAMERA = 7.5;
 const FOV = 0.56;
@@ -570,6 +569,9 @@ const GhostFibers = ({
   lightMode = false,
   paused = false,
   dpr,
+  maxFps = 60,
+  bloomLevels = 4,
+  lowPower = false,
   ...rest
 }) => {
   const containerRef = useRef(null);
@@ -612,7 +614,10 @@ const GhostFibers = ({
     intro,
     lightMode,
     paused,
-    dpr
+    dpr,
+    maxFps: clamp(Math.round(maxFps), 15, 120),
+    bloomLevels: clamp(Math.round(bloomLevels), 1, 5),
+    lowPower
   };
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
@@ -629,7 +634,7 @@ const GhostFibers = ({
     });
     if (!container || !canvas || !gl) return undefined;
 
-    const floatTargets = !!gl.getExtension('EXT_color_buffer_float');
+    const floatTargets = !settingsRef.current.lowPower && !!gl.getExtension('EXT_color_buffer_float');
     const dots = link(gl, DOT_VERTEX, DOT_FRAGMENT, DOT_UNIFORMS);
     const dust = link(gl, DUST_VERTEX, DOT_FRAGMENT, DUST_UNIFORMS);
     const bright = link(gl, FULLSCREEN, BRIGHT_FRAGMENT, PASS_UNIFORMS);
@@ -657,7 +662,8 @@ const GhostFibers = ({
       target.height = height;
     };
     const scene = makeTarget();
-    const chain = Array.from({ length: BLOOM_LEVELS }, makeTarget);
+    const activeBloomLevels = settingsRef.current.bloomLevels;
+    const chain = Array.from({ length: activeBloomLevels }, makeTarget);
     const vao = gl.createVertexArray();
 
     const probe = document.createElement('canvas');
@@ -895,12 +901,12 @@ const GhostFibers = ({
           );
         });
         drawPass(bright, chain[0], scene, [0.5 / scene.width, 0.5 / scene.height]);
-        for (let index = 1; index < BLOOM_LEVELS; index += 1) {
+        for (let index = 1; index < activeBloomLevels; index += 1) {
           drawPass(down, chain[index], chain[index - 1], [1 / chain[index - 1].width, 1 / chain[index - 1].height]);
         }
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.ONE, gl.ONE);
-        for (let index = BLOOM_LEVELS - 1; index > 0; index -= 1) {
+        for (let index = activeBloomLevels - 1; index > 0; index -= 1) {
           drawPass(up, chain[index - 1], chain[index], [0.5 / chain[index].width, 0.5 / chain[index].height]);
         }
         gl.disable(gl.BLEND);
@@ -938,6 +944,11 @@ const GhostFibers = ({
       raf = 0;
       if (!alive || !visible || document.hidden) return;
       const s = settingsRef.current;
+      const minFrameMs = s.maxFps < 55 ? 1000 / s.maxFps : 0;
+      if (minFrameMs > 0 && last && now - last < minFrameMs) {
+        if (!s.paused && !reduce) raf = requestAnimationFrame(frame);
+        return;
+      }
       const elapsed = last ? (now - last) / 1000 : 1 / 60;
       const dt = Math.min(0.05, elapsed);
       last = now;

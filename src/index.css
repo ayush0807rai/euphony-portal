@@ -108,27 +108,30 @@ a {
   background: rgba(56, 189, 248, 0.5);
 }
 
-/* Dark Glass Effect */
+/* Dark Glass Effect (compositor-friendly translucent surface without costly per-card backdrop blurs) */
 .glass-header {
-  background: rgba(6, 9, 19, 0.72);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(6, 9, 19, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(148, 163, 184, 0.14);
 }
 
+.low-end-perf .glass-header {
+  background: rgba(6, 9, 19, 0.94);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
 .glass-card {
-  background: rgba(15, 23, 42, 0.68);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: linear-gradient(165deg, rgba(17, 26, 48, 0.88) 0%, rgba(11, 17, 32, 0.84) 100%);
   border: 1px solid rgba(148, 163, 184, 0.16);
-  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background-color 0.25s ease;
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
 }
 
 .glass-card:hover {
   transform: translateY(-4px);
-  background: rgba(15, 23, 42, 0.82);
-  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   border-color: var(--color-border-hover);
 }
 
@@ -271,6 +274,7 @@ a {
 .spotlight-card {
   position: relative;
   overflow: hidden;
+  contain: layout paint;
 }
 
 .spotlight-card::before {
@@ -341,6 +345,7 @@ a {
 
 .rb-blur-word.is-visible {
   animation: rbBlurIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: auto;
 }
 
 .rb-animated-content {
@@ -358,6 +363,7 @@ a {
   opacity: 1;
   filter: blur(0px);
   transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {

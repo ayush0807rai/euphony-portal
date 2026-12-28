@@ -14,6 +14,7 @@ import ClickRipple from './components/ClickRipple';
 import AnimatedContent from './components/AnimatedContent';
 import GradualBlur from './components/GradualBlur';
 import { useAnimatedPresence } from './hooks/useAnimatedPresence';
+import { getDevicePerfProfile } from './utils/perfTier';
 
 const AuthModal = lazy(() => import('./AuthModal'));
 let supabasePromise = null;
@@ -260,25 +261,39 @@ export default function App() {
     features: ['Direct APK installation', 'Automatic in-place app updates', 'In-app Google sign-in', 'Background playback']
   };
 
+  const perf = useMemo(() => getDevicePerfProfile(), []);
+  const { isLowEnd, isCoarsePointer } = perf;
+  const isModalOpen = authModalOpen || Boolean(activePlatformModal);
+
   return (
     <ClickRipple color="rgba(186, 230, 253, 0.28)" glowColor="rgba(56, 189, 248, 0.08)" maxRadius={20} duration={340}>
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative', background: '#060913', color: '#E2E8F0' }}>
-      {/* React Bits Ghost Fibers WebGL2 Background */}
+    <div
+      className={isLowEnd ? 'low-end-perf' : ''}
+      style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative', background: '#060913', color: '#E2E8F0' }}
+    >
+      {/* React Bits Ghost Fibers WebGL2 Background (adaptively scaled for low-end GPUs, paused behind modals) */}
       <GhostFibers
         glowColor="#3b82f6"
         secondaryColor="#7c3aed"
         lineColor="#e0f2fe"
         speed={0.48}
-        threads={66}
-        density={0.9}
-        depthOfField={0.85}
-        particles={0.45}
+        layers={isLowEnd ? 2 : 3}
+        threads={isLowEnd ? 34 : 56}
+        density={isLowEnd ? 0.62 : 0.85}
+        depthOfField={isLowEnd ? 0.7 : 0.85}
+        particles={isLowEnd ? 0.28 : 0.42}
+        bloomLevels={isLowEnd ? 3 : 4}
+        maxFps={isLowEnd ? 30 : 60}
+        lowPower={isLowEnd}
+        dpr={isLowEnd ? 0.8 : 1.25}
         glow={0.85}
         brightness={1}
         vignette={0.28}
-        grain={0.05}
+        grain={isLowEnd ? 0 : 0.04}
+        mouseInteraction={!isCoarsePointer}
         hoverEffect="focus"
         pulseOnClick={true}
+        paused={isModalOpen}
         style={{ position: 'fixed', inset: 0, width: '100%', height: '100%', zIndex: 0, pointerEvents: 'none' }}
       />
 
@@ -456,7 +471,8 @@ export default function App() {
                   lineColor="#BAE6FD"
                   baseColor="#1D4ED8"
                   textColor="#FFFFFF"
-                  blur={8}
+                  blur={0}
+                  followMouse={!isCoarsePointer}
                   glow={1.1}
                   style={{
                     padding: '9px 18px',
@@ -523,7 +539,8 @@ export default function App() {
               lineColor="#BAE6FD"
               baseColor="#1D4ED8"
               textColor="#FFFFFF"
-              blur={8}
+              blur={0}
+              followMouse={!isCoarsePointer}
               style={{ padding: '12px', fontSize: '14px', fontWeight: '700', width: '100%' }}
             >
               <Play size={16} /> Open Web Player
@@ -615,9 +632,10 @@ export default function App() {
                   lineColor="#BAE6FD"
                   baseColor="#1D4ED8"
                   textColor="#FFFFFF"
-                  blur={10}
+                  blur={0}
+                  followMouse={!isCoarsePointer}
                   glow={1.2}
-                  autoAnimate={true}
+                  autoAnimate={!isLowEnd}
                   style={{
                     padding: '16px 32px',
                     fontSize: '16px',
@@ -638,7 +656,8 @@ export default function App() {
                   lineColor="#7DD3FC"
                   baseColor="#475569"
                   textColor="#F1F5F9"
-                  blur={12}
+                  blur={isLowEnd ? 0 : 8}
+                  followMouse={!isCoarsePointer}
                   glow={1}
                   style={{
                     padding: '16px 28px',
@@ -661,9 +680,10 @@ export default function App() {
                   lineColor="#BAE6FD"
                   baseColor="#1D4ED8"
                   textColor="#FFFFFF"
-                  blur={10}
+                  blur={0}
+                  followMouse={!isCoarsePointer}
                   glow={1.2}
-                  autoAnimate={true}
+                  autoAnimate={!isLowEnd}
                   style={{
                     padding: '16px 32px',
                     fontSize: '16px',
@@ -685,7 +705,8 @@ export default function App() {
                   lineColor="#7DD3FC"
                   baseColor="#475569"
                   textColor="#F1F5F9"
-                  blur={12}
+                  blur={isLowEnd ? 0 : 8}
+                  followMouse={!isCoarsePointer}
                   glow={1}
                   style={{
                     padding: '16px 28px',
@@ -740,10 +761,10 @@ export default function App() {
           position="bottom"
           target="parent"
           height="5rem"
-          strength={1.8}
-          divCount={6}
+          strength={isLowEnd ? 1.2 : 1.7}
+          divCount={isLowEnd ? 3 : 4}
           exponential={true}
-          color="rgba(6, 9, 19, 0.72)"
+          color="rgba(6, 9, 19, 0.78)"
           zIndex={2}
         />
       </section>
@@ -798,7 +819,8 @@ export default function App() {
                 lineColor="#BAE6FD"
                 baseColor="#1D4ED8"
                 textColor="#FFFFFF"
-                blur={8}
+                blur={0}
+                followMouse={!isCoarsePointer}
                 style={{
                   width: '100%',
                   padding: '14px',
@@ -852,7 +874,8 @@ export default function App() {
                 lineColor="#C4B5FD"
                 baseColor="#4338CA"
                 textColor="#FFFFFF"
-                blur={8}
+                blur={0}
+                followMouse={!isCoarsePointer}
                 style={{
                   width: '100%',
                   padding: '14px',
@@ -870,7 +893,7 @@ export default function App() {
       </section>
 
       {/* ===================== WHY EUPHONY? (FULL FEATURE SHOWCASE) ===================== */}
-      <section id="why-euphony" style={{ position: 'relative', zIndex: 1, padding: '80px 24px', background: 'rgba(11, 17, 32, 0.58)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', borderTop: '1px solid rgba(148, 163, 184, 0.12)', borderBottom: '1px solid rgba(148, 163, 184, 0.12)' }}>
+      <section id="why-euphony" style={{ position: 'relative', zIndex: 1, padding: '80px 24px', background: 'rgba(8, 13, 27, 0.84)', borderTop: '1px solid rgba(148, 163, 184, 0.12)', borderBottom: '1px solid rgba(148, 163, 184, 0.12)', contain: 'layout style' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
           <AnimatedContent distance={32} duration={0.6} blur={4}>
             <div style={{ textAlign: 'center', marginBottom: '56px' }}>
@@ -1010,7 +1033,8 @@ export default function App() {
                   lineColor="#BAE6FD"
                   baseColor="#1D4ED8"
                   textColor="#FFFFFF"
-                  blur={8}
+                  blur={0}
+                  followMouse={!isCoarsePointer}
                   style={{
                     padding: '12px 20px',
                     fontSize: '13.5px',
@@ -1155,7 +1179,8 @@ export default function App() {
               lineColor="#BAE6FD"
               baseColor="#1D4ED8"
               textColor="#FFFFFF"
-              blur={8}
+              blur={0}
+              followMouse={!isCoarsePointer}
               style={{
                 width: '100%',
                 padding: '12px',
@@ -1246,7 +1271,8 @@ export default function App() {
                 lineColor="#BAE6FD"
                 baseColor="#1D4ED8"
                 textColor="#FFFFFF"
-                blur={8}
+                blur={0}
+                followMouse={!isCoarsePointer}
                 style={{
                   width: '100%',
                   padding: '12px',
@@ -1265,7 +1291,8 @@ export default function App() {
                 lineColor="#7DD3FC"
                 baseColor="#475569"
                 textColor="#F1F5F9"
-                blur={10}
+                blur={isLowEnd ? 0 : 8}
+                followMouse={!isCoarsePointer}
                 style={{
                   width: '100%',
                   padding: '10px',
@@ -1283,7 +1310,7 @@ export default function App() {
       </section>
 
       {/* ===================== FOOTER ===================== */}
-      <footer style={{ position: 'relative', zIndex: 1, marginTop: 'auto', background: 'rgba(4, 7, 15, 0.9)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderTop: '1px solid rgba(148, 163, 184, 0.14)', color: '#94A3B8', padding: '60px 24px 36px' }}>
+      <footer style={{ position: 'relative', zIndex: 1, marginTop: 'auto', background: 'rgba(4, 7, 15, 0.94)', borderTop: '1px solid rgba(148, 163, 184, 0.14)', color: '#94A3B8', padding: '60px 24px 36px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '40px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '30px' }}>
             
@@ -1457,7 +1484,8 @@ export default function App() {
                   lineColor="#A7F3D0"
                   baseColor="#047857"
                   textColor="#FFFFFF"
-                  blur={8}
+                  blur={0}
+                  followMouse={!isCoarsePointer}
                   style={{ width: '100%', padding: '12px 18px', fontSize: '14px', fontWeight: '700' }}
                 >
                   <Download size={16} /> Download Euphony.apk ({androidPlatform.size})
@@ -1491,7 +1519,8 @@ export default function App() {
               lineColor="#BAE6FD"
               baseColor="#1D4ED8"
               textColor="#FFFFFF"
-              blur={8}
+              blur={0}
+              followMouse={!isCoarsePointer}
               style={{ width: '100%', padding: '14px', fontSize: '15px', fontWeight: '700' }}
             >
               Or Stream Online in Web Browser →
@@ -1505,10 +1534,10 @@ export default function App() {
         position="bottom"
         target="page"
         height="4.5rem"
-        strength={1.8}
-        divCount={6}
+        strength={isLowEnd ? 1.2 : 1.7}
+        divCount={isLowEnd ? 3 : 4}
         exponential={true}
-        color="rgba(6, 9, 19, 0.78)"
+        color="rgba(6, 9, 19, 0.82)"
         zIndex={45}
       />
 

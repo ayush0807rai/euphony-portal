@@ -395,7 +395,7 @@ export default function AuthModal({
             lineColor="#BAE6FD"
             baseColor="#1D4ED8"
             textColor="#FFFFFF"
-            blur={8}
+            blur={0}
             style={{
               width: '100%',
               padding: '14px',
@@ -442,7 +442,7 @@ export default function AuthModal({
               lineColor="#7DD3FC"
               baseColor="#475569"
               textColor="#F8FAFC"
-              blur={10}
+              blur={0}
               style={{
                 width: '100%',
                 padding: '13px',

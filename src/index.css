@@ -186,3 +186,107 @@ a {
 .fade-in {
   animation: fadeIn 0.2s ease forwards;
 }
+
+/* ===================== REACT BITS COMPONENTS ===================== */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 340px at var(--mouse-x, -500px) var(--mouse-y, -500px),
+    var(--spotlight-color, rgba(0, 102, 255, 0.12)),
+    transparent 75%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes rbGradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.rb-gradient-text {
+  display: inline-block;
+  background-size: 260% 260%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: rbGradientShift 6s ease infinite;
+}
+
+@keyframes rbBlurIn {
+  0% {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(10px);
+  }
+  65% {
+    opacity: 0.9;
+    filter: blur(2px);
+    transform: translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.rb-blur-word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(10px);
+  will-change: transform, opacity, filter;
+}
+
+.rb-blur-word.is-visible {
+  animation: rbBlurIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.rb-animated-content {
+  opacity: 0;
+  transform: translate3d(0, var(--rb-distance, 22px), 0);
+  transition:
+    opacity var(--rb-duration, 0.55s) cubic-bezier(0.22, 1, 0.36, 1) var(--rb-delay, 0ms),
+    transform var(--rb-duration, 0.55s) cubic-bezier(0.22, 1, 0.36, 1) var(--rb-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.rb-animated-content.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-blur-word,
+  .rb-animated-content {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .rb-gradient-text {
+    animation: none !important;
+  }
+}

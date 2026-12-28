@@ -4,6 +4,12 @@ import {
   SlidersHorizontal, Sparkles, Layers, ShieldCheck, ChevronDown,
   LogOut, User, ArrowRight, CheckCircle2, Menu, X, Radio
 } from 'lucide-react';
+import Waves from './components/Waves';
+import BlurText from './components/BlurText';
+import GradientText from './components/GradientText';
+import SpotlightCard from './components/SpotlightCard';
+import ClickSpark from './components/ClickSpark';
+import AnimatedContent from './components/AnimatedContent';
 
 const AuthModal = lazy(() => import('./AuthModal'));
 let supabasePromise = null;
@@ -226,6 +232,7 @@ export default function App() {
   };
 
   return (
+    <ClickSpark sparkColor="#0066FF" sparkSize={11} sparkRadius={22} sparkCount={8} duration={420}>
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       {/* ===================== TOP NAVIGATION ===================== */}
       <header className="glass-header" style={{ position: 'sticky', top: 0, zIndex: 100, height: '72px', display: 'flex', alignItems: 'center' }}>
@@ -464,6 +471,15 @@ export default function App() {
         background: 'linear-gradient(180deg, rgba(235, 243, 255, 0.9) 0%, #FFFFFF 100%)',
         overflow: 'hidden'
       }}>
+        {/* Flowing Studio Soundwaves (React Bits Waves) */}
+        <Waves
+          lineColor="rgba(0, 102, 255, 0.13)"
+          secondaryLineColor="rgba(56, 189, 248, 0.15)"
+          waveSpeed={0.015}
+          amplitude={22}
+          lineCount={7}
+        />
+
         {/* Decorative background glow rings */}
         <div style={{
           position: 'absolute',
@@ -506,14 +522,13 @@ export default function App() {
             lineHeight: 1.15,
             marginBottom: '20px'
           }}>
-            Play millions of songs.<br />
-            <span style={{
-              background: 'linear-gradient(135deg, #0066FF 0%, #0052CC 50%, #38BDF8 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent'
-            }}>
-              Unchained & 100% Free.
-            </span>
+            <BlurText text="Play millions of songs." delay={65} /><br />
+            <GradientText
+              colors={['#0066FF', '#38BDF8', '#0052CC', '#0066FF']}
+              animationSpeed={6}
+            >
+              Unchained &amp; 100% Free.
+            </GradientText>
           </h1>
 
           {/* Subtitle */}
@@ -668,7 +683,8 @@ export default function App() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
             
             {/* Card 1: Web Player */}
-            <div className="glass-card" style={{ padding: '36px', borderRadius: '24px', display: 'flex', flexDirection: 'column', position: 'relative' }}>
+            <AnimatedContent delay={40}>
+            <SpotlightCard className="glass-card" spotlightColor="rgba(0, 102, 255, 0.12)" style={{ padding: '36px', borderRadius: '24px', display: 'flex', flexDirection: 'column', position: 'relative', height: '100%' }}>
               <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: '#EBF3FF', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
                 <Radio size={24} color="#0066FF" />
               </div>
@@ -709,10 +725,12 @@ export default function App() {
                 <span>Continue on Web Player</span>
                 <ArrowRight size={16} />
               </button>
-            </div>
+            </SpotlightCard>
+            </AnimatedContent>
 
             {/* Card 2: Android APK */}
-            <div className="glass-card" style={{ padding: '36px', borderRadius: '24px', display: 'flex', flexDirection: 'column', position: 'relative', border: '2px solid rgba(0, 102, 255, 0.4)' }}>
+            <AnimatedContent delay={130}>
+            <SpotlightCard className="glass-card" spotlightColor="rgba(0, 102, 255, 0.15)" style={{ padding: '36px', borderRadius: '24px', display: 'flex', flexDirection: 'column', position: 'relative', border: '2px solid rgba(0, 102, 255, 0.4)', height: '100%' }}>
               <div style={{ position: 'absolute', top: '16px', right: '16px', background: 'linear-gradient(135deg, #0066FF, #0052CC)', color: '#FFFFFF', fontSize: '11px', fontWeight: '800', padding: '4px 10px', borderRadius: '12px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                 Android Only
               </div>
@@ -758,7 +776,8 @@ export default function App() {
                 <span>Download Android .apk ({androidPlatform.size})</span>
                 <Download size={16} />
               </a>
-            </div>
+            </SpotlightCard>
+            </AnimatedContent>
 
         </div>
       </section>
@@ -776,7 +795,8 @@ export default function App() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '28px' }}>
             
             {/* Feature 1 */}
-            <div className="glass-card" style={{ padding: '28px', borderRadius: '20px' }}>
+            <AnimatedContent delay={0}>
+            <SpotlightCard className="glass-card" spotlightColor="rgba(0, 102, 255, 0.12)" style={{ padding: '28px', borderRadius: '20px', height: '100%' }}>
               <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#EBF3FF', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '18px' }}>
                 <SlidersHorizontal size={22} color="#0066FF" />
               </div>
@@ -784,10 +804,12 @@ export default function App() {
               <p style={{ fontSize: '13px', color: '#64748B', lineHeight: '1.6' }}>
                 Isolate vocals, mute drums, crank the bass, or create your own karaoke backing track in real-time on any track.
               </p>
-            </div>
+            </SpotlightCard>
+            </AnimatedContent>
 
             {/* Feature 2 */}
-            <div className="glass-card" style={{ padding: '28px', borderRadius: '20px' }}>
+            <AnimatedContent delay={80}>
+            <SpotlightCard className="glass-card" spotlightColor="rgba(16, 185, 129, 0.12)" style={{ padding: '28px', borderRadius: '20px', height: '100%' }}>
               <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#DCFCE7', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '18px' }}>
                 <Sparkles size={22} color="#10B981" />
               </div>
@@ -795,10 +817,12 @@ export default function App() {
               <p style={{ fontSize: '13px', color: '#64748B', lineHeight: '1.6' }}>
                 Engineered with hardware compositing and zero-latency audio pipelines so scrolling and playback never skip a beat.
               </p>
-            </div>
+            </SpotlightCard>
+            </AnimatedContent>
 
             {/* Feature 3 */}
-            <div className="glass-card" style={{ padding: '28px', borderRadius: '20px' }}>
+            <AnimatedContent delay={160}>
+            <SpotlightCard className="glass-card" spotlightColor="rgba(239, 68, 68, 0.10)" style={{ padding: '28px', borderRadius: '20px', height: '100%' }}>
               <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#FEE2E2', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '18px' }}>
                 <Layers size={22} color="#EF4444" />
               </div>
@@ -806,18 +830,21 @@ export default function App() {
               <p style={{ fontSize: '13px', color: '#64748B', lineHeight: '1.6' }}>
                 Create custom playlists and mark favorite tracks. Your listening history and stats stay synchronized on all your devices.
               </p>
-            </div>
+            </SpotlightCard>
+            </AnimatedContent>
 
             {/* Feature 4 */}
-            <div className="glass-card" style={{ padding: '28px', borderRadius: '20px' }}>
+            <AnimatedContent delay={240}>
+            <SpotlightCard className="glass-card" spotlightColor="rgba(217, 119, 6, 0.10)" style={{ padding: '28px', borderRadius: '20px', height: '100%' }}>
               <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#FEF3C7', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '18px' }}>
                 <ShieldCheck size={22} color="#D97706" />
               </div>
-              <h4 style={{ fontSize: '18px', fontWeight: '800', color: '#0F172A', marginBottom: '8px' }}>100% Ad-Free & Private</h4>
+              <h4 style={{ fontSize: '18px', fontWeight: '800', color: '#0F172A', marginBottom: '8px' }}>100% Ad-Free &amp; Private</h4>
               <p style={{ fontSize: '13px', color: '#64748B', lineHeight: '1.6' }}>
                 No paywalls, no audio ads between songs, and no invasive trackers. Just pure, uninterrupted musical bliss.
               </p>
-            </div>
+            </SpotlightCard>
+            </AnimatedContent>
 
           </div>
         </div>
@@ -838,17 +865,8 @@ export default function App() {
         {/* 2-Card Grid Only: Web Streaming (PC & Mobile) + Android APK */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
           {/* Option 1: Web Streaming for PC & Mobile */}
-          <div
-            className="glass-card"
-            style={{
-              padding: '32px 28px',
-              borderRadius: '20px',
-              display: 'flex',
-              flexDirection: 'column',
-              position: 'relative',
-              border: !isAndroid ? '2px solid #0066FF' : '1px solid #E2E8F0'
-            }}
-          >
+          <AnimatedContent delay={40}>
+          <div style={{ position: 'relative', height: '100%' }}>
             {!isAndroid && (
               <div style={{
                 position: 'absolute',
@@ -861,12 +879,25 @@ export default function App() {
                 fontWeight: '800',
                 padding: '2px 10px',
                 borderRadius: '12px',
-                whiteSpace: 'nowrap'
+                whiteSpace: 'nowrap',
+                zIndex: 10
               }}>
                 Your Device
               </div>
             )}
-
+          <SpotlightCard
+            className="glass-card"
+            spotlightColor="rgba(0, 102, 255, 0.13)"
+            style={{
+              padding: '32px 28px',
+              borderRadius: '20px',
+              display: 'flex',
+              flexDirection: 'column',
+              position: 'relative',
+              height: '100%',
+              border: !isAndroid ? '2px solid #0066FF' : '1px solid #E2E8F0'
+            }}
+          >
             <div style={{
               width: '52px',
               height: '52px',
@@ -912,20 +943,13 @@ export default function App() {
             >
               <Play size={16} /> Open Web Player
             </button>
+          </SpotlightCard>
           </div>
+          </AnimatedContent>
 
           {/* Option 2: Android Mobile APK */}
-          <div
-            className="glass-card"
-            style={{
-              padding: '32px 28px',
-              borderRadius: '20px',
-              display: 'flex',
-              flexDirection: 'column',
-              position: 'relative',
-              border: isAndroid ? '2px solid #0066FF' : '1px solid #E2E8F0'
-            }}
-          >
+          <AnimatedContent delay={130}>
+          <div style={{ position: 'relative', height: '100%' }}>
             {isAndroid && (
               <div style={{
                 position: 'absolute',
@@ -938,12 +962,25 @@ export default function App() {
                 fontWeight: '800',
                 padding: '2px 10px',
                 borderRadius: '12px',
-                whiteSpace: 'nowrap'
+                whiteSpace: 'nowrap',
+                zIndex: 10
               }}>
                 Your Device
               </div>
             )}
-
+          <SpotlightCard
+            className="glass-card"
+            spotlightColor="rgba(0, 102, 255, 0.13)"
+            style={{
+              padding: '32px 28px',
+              borderRadius: '20px',
+              display: 'flex',
+              flexDirection: 'column',
+              position: 'relative',
+              height: '100%',
+              border: isAndroid ? '2px solid #0066FF' : '1px solid #E2E8F0'
+            }}
+          >
             <div style={{
               width: '52px',
               height: '52px',
@@ -1007,7 +1044,9 @@ export default function App() {
                 <Smartphone size={14} /> Android APK Install Guide
               </button>
             </div>
+          </SpotlightCard>
           </div>
+          </AnimatedContent>
         </div>
       </section>
 
@@ -1225,5 +1264,6 @@ export default function App() {
         }
       `}</style>
     </div>
+    </ClickSpark>
   );
 }

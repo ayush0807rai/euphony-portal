@@ -13,6 +13,7 @@ import SpotlightCard from './components/SpotlightCard';
 import ClickRipple from './components/ClickRipple';
 import AnimatedContent from './components/AnimatedContent';
 import GradualBlur from './components/GradualBlur';
+import { useAnimatedPresence } from './hooks/useAnimatedPresence';
 
 const AuthModal = lazy(() => import('./AuthModal'));
 let supabasePromise = null;
@@ -33,6 +34,31 @@ export default function App() {
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activePlatformModal, setActivePlatformModal] = useState(null);
+  const lastPlatformModalRef = useRef(null);
+  if (activePlatformModal) lastPlatformModalRef.current = activePlatformModal;
+
+  const { rendered: renderPlatformModal, isClosing: closingPlatformModal } = useAnimatedPresence(
+    Boolean(activePlatformModal),
+    190
+  );
+  const { rendered: renderProfileMenu, isClosing: closingProfileMenu } = useAnimatedPresence(
+    showProfileMenu,
+    170
+  );
+  const { rendered: renderMobileMenu, isClosing: closingMobileMenu } = useAnimatedPresence(
+    mobileMenuOpen,
+    170
+  );
+  const displayedPlatformModal = activePlatformModal || lastPlatformModalRef.current;
+
+  useEffect(() => {
+    if (!activePlatformModal) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setActivePlatformModal(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activePlatformModal]);
   const [copiedLink, setCopiedLink] = useState(false);
 
   // Detect User Device
@@ -339,9 +365,9 @@ export default function App() {
                   <ChevronDown size={14} color="#94A3B8" />
                 </button>
 
-                {showProfileMenu && (
+                {renderProfileMenu && (
                   <div
-                    className="modal-pop"
+                    className={closingProfileMenu ? 'modal-pop-out' : 'modal-pop'}
                     style={{
                       position: 'absolute',
                       right: 0,
@@ -467,8 +493,10 @@ export default function App() {
         </div>
 
         {/* Mobile Dropdown Menu */}
-        {mobileMenuOpen && (
-          <div style={{
+        {renderMobileMenu && (
+          <div
+            className={closingMobileMenu ? 'dropdown-out' : 'dropdown-in'}
+            style={{
             position: 'absolute',
             top: '72px',
             left: 0,
@@ -1344,9 +1372,9 @@ export default function App() {
       </Suspense>
 
       {/* ===================== ANDROID INSTALL MODAL ===================== */}
-      {activePlatformModal && (
+      {renderPlatformModal && displayedPlatformModal && (
         <div
-          className="fade-in"
+          className={closingPlatformModal ? 'fade-out' : 'fade-in'}
           style={{
             position: 'fixed',
             inset: 0,
@@ -1362,7 +1390,7 @@ export default function App() {
           onClick={() => setActivePlatformModal(null)}
         >
           <div
-            className="modal-pop custom-scrollbar"
+            className={`${closingPlatformModal ? 'modal-pop-out' : 'modal-pop'} custom-scrollbar`}
             style={{
               width: '100%',
               maxWidth: '520px',

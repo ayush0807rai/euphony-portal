@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X, Mail, Lock, Eye, EyeOff, AlertCircle, CheckCircle2, Loader2, ArrowRight, ExternalLink } from 'lucide-react';
 import { supabase } from './supabase';
 import SpecularButton from './components/SpecularButton';
+import { useAnimatedPresence } from './hooks/useAnimatedPresence';
 
 export default function AuthModal({
   isOpen,
@@ -19,6 +20,7 @@ export default function AuthModal({
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
+  const { rendered, isClosing } = useAnimatedPresence(isOpen, 190);
 
   useEffect(() => {
     if (isOpen) {
@@ -29,7 +31,16 @@ export default function AuthModal({
     }
   }, [isOpen, defaultTab]);
 
-  if (!isOpen) return null;
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose?.();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
+  if (!rendered) return null;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -99,7 +110,7 @@ export default function AuthModal({
 
   return (
     <div 
-      className="fade-in"
+      className={isClosing ? 'fade-out' : 'fade-in'}
       style={{
         position: 'fixed',
         inset: 0,
@@ -115,7 +126,7 @@ export default function AuthModal({
       onClick={onClose}
     >
       <div 
-        className="modal-pop"
+        className={isClosing ? 'modal-pop-out' : 'modal-pop'}
         style={{
           width: '100%',
           maxWidth: '440px',

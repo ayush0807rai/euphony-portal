@@ -5,6 +5,10 @@
       "destination": "/downloads/:match*"
     },
     {
+      "source": "/version.json",
+      "destination": "/version.json"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
@@ -33,6 +37,19 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=300"
+        }
+      ]
+    },
+    {
+      "source": "/version.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
         }
       ]
     }

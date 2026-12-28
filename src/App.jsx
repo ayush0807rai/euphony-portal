@@ -254,10 +254,10 @@ export default function App() {
     icon: Smartphone,
     filename: 'Euphony.apk',
     size: '6.5 MB',
-    version: 'v1.8.0',
+    version: 'v1.9.0',
     downloadUrl: '/downloads/Euphony.apk',
-    description: 'Official standalone Android package (.apk) with background playback, Custom Tab Google sign-in, and lock-screen media controls.',
-    features: ['Direct APK installation', 'Lock-screen media controller', 'In-app Google sign-in', 'Background playback']
+    description: 'Official standalone Android package (.apk) with automatic in-app update notifications, in-place upgrades (keeps login), and lock-screen controls.',
+    features: ['Direct APK installation', 'Automatic in-place app updates', 'In-app Google sign-in', 'Background playback']
   };
 
   return (
@@ -560,7 +560,7 @@ export default function App() {
             boxShadow: '0 4px 20px rgba(37, 99, 235, 0.2)'
           }}>
             <Sparkles size={15} color="#38BDF8" />
-            <span>Detected your device: {detectedDevice.label} • Official v1.8 Ready</span>
+            <span>Detected your device: {detectedDevice.label} • Official v1.9 Ready</span>
           </div>
 
           {/* Main Headline */}

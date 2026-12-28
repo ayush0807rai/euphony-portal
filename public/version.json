@@ -1,7 +1,7 @@
 {
-  "versionCode": 10,
-  "versionName": "1.9",
+  "versionCode": 11,
+  "versionName": "2.0",
   "apkUrl": "https://euphony-portal.vercel.app/downloads/Euphony.apk",
-  "notes": "In-app & notification-panel update alerts, 1-tap in-place installation (keeps your login & playlists), and automatic cleanup of old installer APKs.",
+  "notes": "Euphony v2.0 live update — confirms 1-tap in-place installation, persistent login & playlists, and automatic old APK cleanup.",
   "mandatory": false
 }

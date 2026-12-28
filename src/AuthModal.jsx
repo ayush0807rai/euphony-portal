@@ -102,9 +102,9 @@ export default function AuthModal({
       style={{
         position: 'fixed',
         inset: 0,
-        backgroundColor: 'rgba(15, 23, 42, 0.65)',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
+        backgroundColor: 'rgba(2, 6, 23, 0.78)',
+        backdropFilter: 'blur(14px)',
+        WebkitBackdropFilter: 'blur(14px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -118,11 +118,12 @@ export default function AuthModal({
         style={{
           width: '100%',
           maxWidth: '440px',
-          backgroundColor: '#FFFFFF',
+          backgroundColor: '#0F172A',
           borderRadius: '24px',
-          boxShadow: '0 25px 50px -12px rgba(0, 102, 255, 0.25), 0 0 0 1px rgba(226, 232, 240, 0.9)',
+          boxShadow: '0 25px 60px -12px rgba(0, 102, 255, 0.3), 0 0 0 1px rgba(148, 163, 184, 0.2)',
           padding: '36px 32px',
-          position: 'relative'
+          position: 'relative',
+          color: '#F8FAFC'
         }}
         onClick={e => e.stopPropagation()}
       >
@@ -133,15 +134,15 @@ export default function AuthModal({
             position: 'absolute',
             top: '20px',
             right: '20px',
-            background: '#F1F5F9',
-            border: 'none',
+            background: 'rgba(30, 41, 59, 0.9)',
+            border: '1px solid rgba(148, 163, 184, 0.18)',
             borderRadius: '50%',
             width: '34px',
             height: '34px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#64748B',
+            color: '#94A3B8',
             cursor: 'pointer',
             transition: 'all 0.15s ease'
           }}
@@ -158,17 +159,17 @@ export default function AuthModal({
             borderRadius: '16px',
             margin: '0 auto 14px',
             overflow: 'hidden',
-            boxShadow: '0 8px 20px rgba(0, 102, 255, 0.25)',
-            border: '2px solid #E2E8F0'
+            boxShadow: '0 8px 24px rgba(37, 99, 235, 0.35)',
+            border: '1.5px solid rgba(148, 163, 184, 0.25)'
           }}>
             <img src="/logo.png" alt="Euphony Logo" draggable={false} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
-          <h2 style={{ fontSize: '24px', fontWeight: '800', color: '#0F172A', letterSpacing: '-0.5px', marginBottom: '6px' }}>
+          <h2 style={{ fontSize: '24px', fontWeight: '800', color: '#F8FAFC', letterSpacing: '-0.5px', marginBottom: '6px' }}>
             {tab === 'signin' && 'Welcome back to Euphony'}
             {tab === 'signup' && 'Create your free account'}
             {tab === 'forgot' && 'Reset your password'}
           </h2>
-          <p style={{ fontSize: '14px', color: '#64748B' }}>
+          <p style={{ fontSize: '14px', color: '#94A3B8' }}>
             {tab === 'signin' && (redirectAfterLogin
               ? 'Sign in here to launch Euphony Web seamlessly, or skip straight to the player.'
               : 'Sign in to access your library, playlists, and stem player.')}
@@ -183,7 +184,8 @@ export default function AuthModal({
         {tab !== 'forgot' && (
           <div style={{
             display: 'flex',
-            background: '#F1F5F9',
+            background: 'rgba(30, 41, 59, 0.85)',
+            border: '1px solid rgba(148, 163, 184, 0.14)',
             borderRadius: '12px',
             padding: '4px',
             marginBottom: '24px'
@@ -198,9 +200,9 @@ export default function AuthModal({
                 borderRadius: '9px',
                 fontSize: '14px',
                 fontWeight: tab === 'signin' ? '700' : '600',
-                color: tab === 'signin' ? '#0066FF' : '#64748B',
-                background: tab === 'signin' ? '#FFFFFF' : 'transparent',
-                boxShadow: tab === 'signin' ? '0 2px 6px rgba(0, 0, 0, 0.06)' : 'none',
+                color: tab === 'signin' ? '#FFFFFF' : '#94A3B8',
+                background: tab === 'signin' ? 'rgba(59, 130, 246, 0.25)' : 'transparent',
+                boxShadow: tab === 'signin' ? 'inset 0 0 0 1px rgba(56, 189, 248, 0.4)' : 'none',
                 cursor: 'pointer',
                 transition: 'all 0.2s ease'
               }}
@@ -217,9 +219,9 @@ export default function AuthModal({
                 borderRadius: '9px',
                 fontSize: '14px',
                 fontWeight: tab === 'signup' ? '700' : '600',
-                color: tab === 'signup' ? '#0066FF' : '#64748B',
-                background: tab === 'signup' ? '#FFFFFF' : 'transparent',
-                boxShadow: tab === 'signup' ? '0 2px 6px rgba(0, 0, 0, 0.06)' : 'none',
+                color: tab === 'signup' ? '#FFFFFF' : '#94A3B8',
+                background: tab === 'signup' ? 'rgba(59, 130, 246, 0.25)' : 'transparent',
+                boxShadow: tab === 'signup' ? 'inset 0 0 0 1px rgba(56, 189, 248, 0.4)' : 'none',
                 cursor: 'pointer',
                 transition: 'all 0.2s ease'
               }}
@@ -237,9 +239,9 @@ export default function AuthModal({
             gap: '10px',
             padding: '12px 14px',
             borderRadius: '12px',
-            background: '#FEE2E2',
-            border: '1px solid #FCA5A5',
-            color: '#B91C1C',
+            background: 'rgba(239, 68, 68, 0.14)',
+            border: '1px solid rgba(248, 113, 113, 0.35)',
+            color: '#FCA5A5',
             fontSize: '13px',
             fontWeight: '500',
             marginBottom: '18px'
@@ -256,9 +258,9 @@ export default function AuthModal({
             gap: '10px',
             padding: '12px 14px',
             borderRadius: '12px',
-            background: '#DCFCE7',
-            border: '1px solid #86EFAC',
-            color: '#15803D',
+            background: 'rgba(16, 185, 129, 0.14)',
+            border: '1px solid rgba(52, 211, 153, 0.35)',
+            color: '#6EE7B7',
             fontSize: '13px',
             fontWeight: '500',
             marginBottom: '18px'
@@ -271,11 +273,11 @@ export default function AuthModal({
         {/* Auth Form */}
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div>
-            <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#1E293B', marginBottom: '6px' }}>
+            <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#E2E8F0', marginBottom: '6px' }}>
               Email address
             </label>
             <div style={{ position: 'relative' }}>
-              <Mail size={18} color="#94A3B8" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)' }} />
+              <Mail size={18} color="#64748B" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)' }} />
               <input
                 type="email"
                 required
@@ -286,14 +288,15 @@ export default function AuthModal({
                   width: '100%',
                   padding: '12px 14px 12px 42px',
                   borderRadius: '12px',
-                  border: '1px solid #CBD5E1',
+                  backgroundColor: '#1E293B',
+                  border: '1px solid rgba(148, 163, 184, 0.25)',
                   fontSize: '14px',
-                  color: '#0F172A',
+                  color: '#F8FAFC',
                   outline: 'none',
                   transition: 'border-color 0.2s ease, box-shadow 0.2s ease'
                 }}
-                onFocus={e => { e.target.style.borderColor = '#0066FF'; e.target.style.boxShadow = '0 0 0 3px rgba(0, 102, 255, 0.15)'; }}
-                onBlur={e => { e.target.style.borderColor = '#CBD5E1'; e.target.style.boxShadow = 'none'; }}
+                onFocus={e => { e.target.style.borderColor = '#38BDF8'; e.target.style.boxShadow = '0 0 0 3px rgba(56, 189, 248, 0.18)'; }}
+                onBlur={e => { e.target.style.borderColor = 'rgba(148, 163, 184, 0.25)'; e.target.style.boxShadow = 'none'; }}
               />
             </div>
           </div>
@@ -301,7 +304,7 @@ export default function AuthModal({
           {tab !== 'forgot' && (
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                <label style={{ fontSize: '13px', fontWeight: '700', color: '#1E293B' }}>
+                <label style={{ fontSize: '13px', fontWeight: '700', color: '#E2E8F0' }}>
                   Password
                 </label>
                 {tab === 'signin' && (
@@ -312,7 +315,7 @@ export default function AuthModal({
                       background: 'none',
                       border: 'none',
                       fontSize: '12px',
-                      color: '#0066FF',
+                      color: '#38BDF8',
                       fontWeight: '600',
                       cursor: 'pointer',
                       padding: 0
@@ -323,7 +326,7 @@ export default function AuthModal({
                 )}
               </div>
               <div style={{ position: 'relative' }}>
-                <Lock size={18} color="#94A3B8" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)' }} />
+                <Lock size={18} color="#64748B" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)' }} />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
@@ -335,14 +338,15 @@ export default function AuthModal({
                     width: '100%',
                     padding: '12px 44px 12px 42px',
                     borderRadius: '12px',
-                    border: '1px solid #CBD5E1',
+                    backgroundColor: '#1E293B',
+                    border: '1px solid rgba(148, 163, 184, 0.25)',
                     fontSize: '14px',
-                    color: '#0F172A',
+                    color: '#F8FAFC',
                     outline: 'none',
                     transition: 'border-color 0.2s ease, box-shadow 0.2s ease'
                   }}
-                  onFocus={e => { e.target.style.borderColor = '#0066FF'; e.target.style.boxShadow = '0 0 0 3px rgba(0, 102, 255, 0.15)'; }}
-                  onBlur={e => { e.target.style.borderColor = '#CBD5E1'; e.target.style.boxShadow = 'none'; }}
+                  onFocus={e => { e.target.style.borderColor = '#38BDF8'; e.target.style.boxShadow = '0 0 0 3px rgba(56, 189, 248, 0.18)'; }}
+                  onBlur={e => { e.target.style.borderColor = 'rgba(148, 163, 184, 0.25)'; e.target.style.boxShadow = 'none'; }}
                 />
                 <button
                   type="button"
@@ -359,7 +363,7 @@ export default function AuthModal({
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#64748B',
+                    color: '#94A3B8',
                     cursor: 'pointer'
                   }}
                 >
@@ -408,9 +412,9 @@ export default function AuthModal({
         {tab !== 'forgot' && (
           <>
             <div style={{ display: 'flex', alignItems: 'center', margin: '20px 0 16px 0', width: '100%' }}>
-              <div style={{ flex: 1, height: '1px', backgroundColor: '#E2E8F0' }} />
-              <span style={{ margin: '0 12px', color: '#94A3B8', fontSize: '13px', fontWeight: '600' }}>or</span>
-              <div style={{ flex: 1, height: '1px', backgroundColor: '#E2E8F0' }} />
+              <div style={{ flex: 1, height: '1px', backgroundColor: 'rgba(148, 163, 184, 0.2)' }} />
+              <span style={{ margin: '0 12px', color: '#64748B', fontSize: '13px', fontWeight: '600' }}>or</span>
+              <div style={{ flex: 1, height: '1px', backgroundColor: 'rgba(148, 163, 184, 0.2)' }} />
             </div>
 
             <button
@@ -421,9 +425,9 @@ export default function AuthModal({
                 width: '100%',
                 padding: '13px',
                 borderRadius: '14px',
-                backgroundColor: '#FFFFFF',
-                border: '1.5px solid #CBD5E1',
-                color: '#0F172A',
+                backgroundColor: '#1E293B',
+                border: '1px solid rgba(148, 163, 184, 0.28)',
+                color: '#F8FAFC',
                 fontWeight: '700',
                 fontSize: '14px',
                 cursor: 'pointer',
@@ -431,16 +435,16 @@ export default function AuthModal({
                 justifyContent: 'center',
                 alignItems: 'center',
                 gap: '10px',
-                boxShadow: '0 2px 6px rgba(15, 23, 42, 0.04)',
+                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.25)',
                 transition: 'all 0.2s ease'
               }}
               onMouseOver={e => {
-                e.currentTarget.style.backgroundColor = '#F8FAFC';
-                e.currentTarget.style.borderColor = '#94A3B8';
+                e.currentTarget.style.backgroundColor = '#283548';
+                e.currentTarget.style.borderColor = 'rgba(148, 163, 184, 0.45)';
               }}
               onMouseOut={e => {
-                e.currentTarget.style.backgroundColor = '#FFFFFF';
-                e.currentTarget.style.borderColor = '#CBD5E1';
+                e.currentTarget.style.backgroundColor = '#1E293B';
+                e.currentTarget.style.borderColor = 'rgba(148, 163, 184, 0.28)';
               }}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -466,9 +470,9 @@ export default function AuthModal({
                 marginTop: '12px',
                 padding: '12px 14px',
                 borderRadius: '14px',
-                backgroundColor: '#F8FAFC',
-                border: '1px dashed #93C5FD',
-                color: '#0066FF',
+                backgroundColor: 'rgba(56, 189, 248, 0.08)',
+                border: '1px dashed rgba(56, 189, 248, 0.42)',
+                color: '#38BDF8',
                 fontWeight: '700',
                 fontSize: '13.5px',
                 cursor: 'pointer',
@@ -479,12 +483,12 @@ export default function AuthModal({
                 transition: 'all 0.2s ease'
               }}
               onMouseOver={e => {
-                e.currentTarget.style.backgroundColor = '#EFF6FF';
-                e.currentTarget.style.borderColor = '#0066FF';
+                e.currentTarget.style.backgroundColor = 'rgba(56, 189, 248, 0.16)';
+                e.currentTarget.style.borderColor = '#38BDF8';
               }}
               onMouseOut={e => {
-                e.currentTarget.style.backgroundColor = '#F8FAFC';
-                e.currentTarget.style.borderColor = '#93C5FD';
+                e.currentTarget.style.backgroundColor = 'rgba(56, 189, 248, 0.08)';
+                e.currentTarget.style.borderColor = 'rgba(56, 189, 248, 0.42)';
               }}
             >
               <span>Skip &amp; Sign In / Sign Up directly on Euphony Web</span>
@@ -501,7 +505,7 @@ export default function AuthModal({
               style={{
                 background: 'none',
                 border: 'none',
-                color: '#0066FF',
+                color: '#38BDF8',
                 fontSize: '13px',
                 fontWeight: '700',
                 cursor: 'pointer'
@@ -512,7 +516,7 @@ export default function AuthModal({
           </div>
         )}
 
-        <div style={{ marginTop: '24px', textAlign: 'center', fontSize: '12px', color: '#94A3B8', lineHeight: '1.5' }}>
+        <div style={{ marginTop: '24px', textAlign: 'center', fontSize: '12px', color: '#64748B', lineHeight: '1.5' }}>
           By continuing, you agree to Euphony's Terms and Privacy Policy. Account credentials sync automatically across Web Streaming (PC &amp; Mobile) and Android Mobile APK.
         </div>
       </div>

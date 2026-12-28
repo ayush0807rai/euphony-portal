@@ -4,7 +4,7 @@ import {
   SlidersHorizontal, Sparkles, Layers, ShieldCheck, ChevronDown,
   LogOut, User, ArrowRight, CheckCircle2, Menu, X, Radio
 } from 'lucide-react';
-import Waves from './components/Waves';
+import GhostFibers from './components/GhostFibers';
 import BlurText from './components/BlurText';
 import GradientText from './components/GradientText';
 import SpotlightCard from './components/SpotlightCard';
@@ -37,8 +37,8 @@ export default function App() {
     if (typeof navigator === 'undefined') return { os: 'windows', label: 'Windows', icon: Monitor };
     const ua = navigator.userAgent;
     if (/Android/i.test(ua)) return { os: 'android', label: 'Android', icon: Smartphone };
-    if (/iPhone|iPad|iPod/i.test(ua)) return { os: 'ios', label: 'iOS (iPhone)', icon: Apple };
-    if (/Macintosh|Mac OS X/i.test(ua)) return { os: 'mac', label: 'macOS (MacBook)', icon: Apple };
+    if (/iPhone|iPad|iPod/i.test(ua)) return { os: 'ios', label: 'iOS (iPhone)', icon: Smartphone };
+    if (/Macintosh|Mac OS X/i.test(ua)) return { os: 'mac', label: 'macOS (MacBook)', icon: Monitor };
     return { os: 'windows', label: 'Windows', icon: Monitor };
   }, []);
 
@@ -232,34 +232,47 @@ export default function App() {
   };
 
   return (
-    <ClickSpark sparkColor="#0066FF" sparkSize={11} sparkRadius={22} sparkCount={8} duration={420}>
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <ClickSpark sparkColor="#38BDF8" sparkSize={11} sparkRadius={22} sparkCount={8} duration={420}>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative', background: '#060913', color: '#E2E8F0' }}>
+      {/* React Bits Ghost Fibers Ambient Dark Background */}
+      <GhostFibers
+        baseColor="#060913"
+        glowColor="#2563EB"
+        secondaryColor="#7C3AED"
+        lineColor="#BAE6FD"
+        speed={0.42}
+        twist={1.15}
+        depthOfField={0.82}
+        grain={0.03}
+        brightness={0.95}
+      />
+
       {/* ===================== TOP NAVIGATION ===================== */}
       <header className="glass-header" style={{ position: 'sticky', top: 0, zIndex: 100, height: '72px', display: 'flex', alignItems: 'center' }}>
         <div style={{ maxWidth: '1200px', width: '100%', margin: '0 auto', padding: '0 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           
           {/* Logo & Brand */}
           <a href="#" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div style={{ width: '40px', height: '40px', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 4px 12px rgba(0, 102, 255, 0.25)', border: '1.5px solid #E2E8F0' }}>
+            <div style={{ width: '40px', height: '40px', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 4px 14px rgba(37, 99, 235, 0.35)', border: '1.5px solid rgba(148, 163, 184, 0.25)' }}>
               <img src="/logo.png" alt="Euphony" draggable={false} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
-            <span style={{ fontSize: '22px', fontWeight: '800', color: '#0F172A', letterSpacing: '-0.5px' }}>
+            <span style={{ fontSize: '22px', fontWeight: '800', color: '#F8FAFC', letterSpacing: '-0.5px' }}>
               Euphony
             </span>
           </a>
 
           {/* Desktop Navigation Links (Spotify Style) */}
           <nav style={{ display: 'none', alignItems: 'center', gap: '32px' }} className="desktop-nav">
-            <a href="#choice" style={{ fontSize: '15px', fontWeight: '600', color: '#475569', transition: 'color 0.2s' }}>
+            <a href="#choice" className="nav-link-dark" style={{ fontSize: '15px', fontWeight: '600' }}>
               Overview
             </a>
-            <a href="#why-euphony" style={{ fontSize: '15px', fontWeight: '600', color: '#475569', transition: 'color 0.2s' }}>
+            <a href="#why-euphony" className="nav-link-dark" style={{ fontSize: '15px', fontWeight: '600' }}>
               Why Euphony?
             </a>
-            <a href="#download" style={{ fontSize: '15px', fontWeight: '600', color: '#475569', transition: 'color 0.2s' }}>
+            <a href="#download" className="nav-link-dark" style={{ fontSize: '15px', fontWeight: '600' }}>
               Download
             </a>
-            <span style={{ height: '20px', width: '1px', backgroundColor: '#CBD5E1' }} />
+            <span style={{ height: '20px', width: '1px', backgroundColor: 'rgba(148, 163, 184, 0.25)' }} />
             <button
               onClick={handleOpenWebPlayer}
               style={{
@@ -267,7 +280,7 @@ export default function App() {
                 border: 'none',
                 fontSize: '15px',
                 fontWeight: '700',
-                color: '#0066FF',
+                color: '#38BDF8',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
@@ -290,18 +303,18 @@ export default function App() {
                     alignItems: 'center',
                     gap: '10px',
                     padding: '6px 14px 6px 8px',
-                    background: '#FFFFFF',
-                    border: '1px solid #CBD5E1',
+                    background: 'rgba(15, 23, 42, 0.85)',
+                    border: '1px solid rgba(148, 163, 184, 0.25)',
                     borderRadius: '24px',
                     cursor: 'pointer',
-                    boxShadow: '0 2px 6px rgba(0,0,0,0.04)'
+                    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.35)'
                   }}
                 >
                   <div style={{
                     width: '32px',
                     height: '32px',
                     borderRadius: '50%',
-                    background: 'linear-gradient(135deg, #0066FF, #38BDF8)',
+                    background: 'linear-gradient(135deg, #2563EB, #38BDF8)',
                     color: '#FFFFFF',
                     display: 'flex',
                     alignItems: 'center',
@@ -311,10 +324,10 @@ export default function App() {
                   }}>
                     {user.email ? user.email.charAt(0).toUpperCase() : <User size={16} />}
                   </div>
-                  <span style={{ fontSize: '14px', fontWeight: '700', color: '#1E293B', maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <span style={{ fontSize: '14px', fontWeight: '700', color: '#F1F5F9', maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {user.email?.split('@')[0]}
                   </span>
-                  <ChevronDown size={14} color="#64748B" />
+                  <ChevronDown size={14} color="#94A3B8" />
                 </button>
 
                 {showProfileMenu && (
@@ -325,17 +338,19 @@ export default function App() {
                       right: 0,
                       top: 'calc(100% + 8px)',
                       width: '220px',
-                      background: '#FFFFFF',
+                      background: 'rgba(15, 23, 42, 0.96)',
+                      backdropFilter: 'blur(16px)',
+                      WebkitBackdropFilter: 'blur(16px)',
                       borderRadius: '16px',
-                      boxShadow: '0 12px 30px rgba(15, 23, 42, 0.15)',
-                      border: '1px solid #E2E8F0',
+                      boxShadow: '0 16px 36px rgba(0, 0, 0, 0.6)',
+                      border: '1px solid rgba(148, 163, 184, 0.2)',
                       padding: '8px',
                       zIndex: 200
                     }}
                   >
-                    <div style={{ padding: '8px 12px', borderBottom: '1px solid #F1F5F9' }}>
-                      <div style={{ fontSize: '11px', color: '#94A3B8', fontWeight: '700', textTransform: 'uppercase' }}>Signed in as</div>
-                      <div style={{ fontSize: '13px', fontWeight: '600', color: '#0F172A', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.email}</div>
+                    <div style={{ padding: '8px 12px', borderBottom: '1px solid rgba(148, 163, 184, 0.14)' }}>
+                      <div style={{ fontSize: '11px', color: '#64748B', fontWeight: '700', textTransform: 'uppercase' }}>Signed in as</div>
+                      <div style={{ fontSize: '13px', fontWeight: '600', color: '#F8FAFC', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.email}</div>
                     </div>
                     <button
                       onClick={handleOpenWebPlayer}
@@ -348,7 +363,7 @@ export default function App() {
                         borderRadius: '8px',
                         fontSize: '13px',
                         fontWeight: '600',
-                        color: '#0066FF',
+                        color: '#38BDF8',
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
@@ -368,7 +383,7 @@ export default function App() {
                         borderRadius: '8px',
                         fontSize: '13px',
                         fontWeight: '600',
-                        color: '#EF4444',
+                        color: '#F87171',
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
@@ -389,7 +404,7 @@ export default function App() {
                     border: 'none',
                     fontSize: '14px',
                     fontWeight: '700',
-                    color: '#1E293B',
+                    color: '#E2E8F0',
                     cursor: 'pointer',
                     padding: '8px 12px',
                     whiteSpace: 'nowrap'
@@ -417,14 +432,14 @@ export default function App() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               style={{
                 display: 'none',
-                background: '#F1F5F9',
-                border: 'none',
+                background: 'rgba(30, 41, 59, 0.85)',
+                border: '1px solid rgba(148, 163, 184, 0.2)',
                 borderRadius: '10px',
                 width: '40px',
                 height: '40px',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#1E293B',
+                color: '#F1F5F9',
                 cursor: 'pointer'
               }}
               className="mobile-menu-btn"
@@ -441,17 +456,19 @@ export default function App() {
             top: '72px',
             left: 0,
             right: 0,
-            background: '#FFFFFF',
-            borderBottom: '1px solid #E2E8F0',
+            background: 'rgba(11, 17, 32, 0.96)',
+            backdropFilter: 'blur(18px)',
+            WebkitBackdropFilter: 'blur(18px)',
+            borderBottom: '1px solid rgba(148, 163, 184, 0.16)',
             padding: '20px 24px',
             display: 'flex',
             flexDirection: 'column',
             gap: '16px',
-            boxShadow: '0 10px 25px rgba(0,0,0,0.08)'
+            boxShadow: '0 16px 32px rgba(0, 0, 0, 0.6)'
           }}>
-            <a href="#choice" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '15px', fontWeight: '600', color: '#1E293B' }}>Overview</a>
-            <a href="#why-euphony" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '15px', fontWeight: '600', color: '#1E293B' }}>Why Euphony?</a>
-            <a href="#download" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '15px', fontWeight: '600', color: '#1E293B' }}>Android APK</a>
+            <a href="#choice" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '15px', fontWeight: '600', color: '#E2E8F0' }}>Overview</a>
+            <a href="#why-euphony" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '15px', fontWeight: '600', color: '#E2E8F0' }}>Why Euphony?</a>
+            <a href="#download" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '15px', fontWeight: '600', color: '#E2E8F0' }}>Android APK</a>
             <button
               onClick={() => { setMobileMenuOpen(false); handleOpenWebPlayer(); }}
               className="btn-primary"
@@ -466,50 +483,31 @@ export default function App() {
       {/* ===================== HERO SECTION ===================== */}
       <section style={{
         position: 'relative',
-        padding: '70px 24px 90px',
+        zIndex: 1,
+        padding: '84px 24px 96px',
         textAlign: 'center',
-        background: 'linear-gradient(180deg, rgba(235, 243, 255, 0.9) 0%, #FFFFFF 100%)',
+        background: 'radial-gradient(ellipse 80% 60% at 50% 35%, rgba(37, 99, 235, 0.14) 0%, rgba(6, 9, 19, 0.25) 65%, rgba(6, 9, 19, 0.72) 100%)',
         overflow: 'hidden'
       }}>
-        {/* Flowing Studio Soundwaves (React Bits Waves) */}
-        <Waves
-          lineColor="rgba(0, 102, 255, 0.13)"
-          secondaryLineColor="rgba(56, 189, 248, 0.15)"
-          waveSpeed={0.015}
-          amplitude={22}
-          lineCount={7}
-        />
-
-        {/* Decorative background glow rings */}
-        <div style={{
-          position: 'absolute',
-          top: '-10%',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          width: '700px',
-          height: '700px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(0, 102, 255, 0.12) 0%, rgba(56, 189, 248, 0.05) 50%, transparent 70%)',
-          pointerEvents: 'none',
-          zIndex: 0
-        }} />
-
         <div style={{ maxWidth: '860px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           {/* Device Detection Pill */}
           <div style={{
             display: 'inline-flex',
             alignItems: 'center',
             gap: '8px',
-            padding: '6px 16px',
+            padding: '7px 16px',
             borderRadius: '24px',
-            background: 'rgba(0, 102, 255, 0.08)',
-            border: '1px solid rgba(0, 102, 255, 0.2)',
-            color: '#0066FF',
+            background: 'rgba(15, 23, 42, 0.75)',
+            backdropFilter: 'blur(12px)',
+            WebkitBackdropFilter: 'blur(12px)',
+            border: '1px solid rgba(56, 189, 248, 0.35)',
+            color: '#7DD3FC',
             fontSize: '13px',
             fontWeight: '700',
-            marginBottom: '28px'
+            marginBottom: '28px',
+            boxShadow: '0 4px 20px rgba(37, 99, 235, 0.2)'
           }}>
-            <Sparkles size={15} />
+            <Sparkles size={15} color="#38BDF8" />
             <span>Detected your device: {detectedDevice.label} • Official v1.8 Ready</span>
           </div>
 
@@ -517,14 +515,15 @@ export default function App() {
           <h1 style={{
             fontSize: 'clamp(36px, 6vw, 64px)',
             fontWeight: '800',
-            color: '#0F172A',
+            color: '#F8FAFC',
             letterSpacing: '-1.5px',
             lineHeight: 1.15,
-            marginBottom: '20px'
+            marginBottom: '20px',
+            textShadow: '0 4px 28px rgba(0, 0, 0, 0.5)'
           }}>
             <BlurText text="Play millions of songs." delay={65} /><br />
             <GradientText
-              colors={['#0066FF', '#38BDF8', '#0052CC', '#0066FF']}
+              colors={['#38BDF8', '#60A5FA', '#A78BFA', '#38BDF8']}
               animationSpeed={6}
             >
               Unchained &amp; 100% Free.
@@ -534,7 +533,7 @@ export default function App() {
           {/* Subtitle */}
           <p style={{
             fontSize: 'clamp(16px, 2.2vw, 20px)',
-            color: '#475569',
+            color: '#CBD5E1',
             lineHeight: 1.6,
             maxWidth: '680px',
             margin: '0 auto 36px'
@@ -566,7 +565,7 @@ export default function App() {
                     alignItems: 'center',
                     gap: '10px',
                     textDecoration: 'none',
-                    boxShadow: '0 8px 24px rgba(0, 102, 255, 0.4)'
+                    boxShadow: '0 8px 28px rgba(37, 99, 235, 0.45)'
                   }}
                 >
                   <Download size={18} color="#FFFFFF" />
@@ -585,7 +584,7 @@ export default function App() {
                     gap: '10px'
                   }}
                 >
-                  <Play size={18} fill="#0066FF" color="#0066FF" />
+                  <Play size={18} fill="#38BDF8" color="#38BDF8" />
                   <span>Stream in Web Browser</span>
                 </button>
               </>
@@ -601,7 +600,7 @@ export default function App() {
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '10px',
-                    boxShadow: '0 8px 24px rgba(0, 102, 255, 0.4)'
+                    boxShadow: '0 8px 28px rgba(37, 99, 235, 0.45)'
                   }}
                 >
                   <Play size={18} fill="#FFFFFF" color="#FFFFFF" />
@@ -622,7 +621,7 @@ export default function App() {
                     textDecoration: 'none'
                   }}
                 >
-                  <Download size={18} color="#0066FF" />
+                  <Download size={18} color="#38BDF8" />
                   <span>Download Android .apk</span>
                 </a>
               </>
@@ -637,30 +636,30 @@ export default function App() {
             gap: '24px',
             flexWrap: 'wrap',
             fontSize: '13px',
-            color: '#64748B',
+            color: '#94A3B8',
             fontWeight: '600'
           }}>
             <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <CheckCircle2 size={16} color="#10B981" /> No credit card required
+              <CheckCircle2 size={16} color="#34D399" /> No credit card required
             </span>
             <span>•</span>
             <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <ShieldCheck size={16} color="#0066FF" /> Verified clean & safe
+              <ShieldCheck size={16} color="#38BDF8" /> Verified clean & safe
             </span>
             <span>•</span>
             <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <Sparkles size={16} color="#F59E0B" /> Studio AI stem separator
+              <Sparkles size={16} color="#FBBF24" /> Studio AI stem separator
             </span>
           </div>
 
           {!user && (
-            <div style={{ marginTop: '14px', fontSize: '13px', color: '#64748B' }}>
+            <div style={{ marginTop: '14px', fontSize: '13px', color: '#94A3B8' }}>
               Prefer to skip portal login?{' '}
               <a
                 href={WEB_PLAYER_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: '#0066FF', fontWeight: '700', textDecoration: 'underline' }}
+                style={{ color: '#38BDF8', fontWeight: '700', textDecoration: 'underline' }}
               >
                 Sign in or sign up directly on euphony-music.vercel.app →
               </a>
@@ -670,12 +669,12 @@ export default function App() {
       </section>
 
       {/* ===================== SPOTIFY-STYLE CHOICE SECTION ===================== */}
-      <section id="choice" style={{ padding: '70px 24px', maxWidth: '1100px', margin: '0 auto', width: '100%' }}>
+      <section id="choice" style={{ position: 'relative', zIndex: 1, padding: '70px 24px', maxWidth: '1100px', margin: '0 auto', width: '100%' }}>
         <div style={{ textAlign: 'center', marginBottom: '48px' }}>
-          <h2 style={{ fontSize: '32px', fontWeight: '800', color: '#0F172A', letterSpacing: '-0.5px', marginBottom: '12px' }}>
+          <h2 style={{ fontSize: '32px', fontWeight: '800', color: '#F8FAFC', letterSpacing: '-0.5px', marginBottom: '12px' }}>
             Choose how you want to listen
           </h2>
-            <p style={{ fontSize: '16px', color: '#64748B', maxWidth: '580px', margin: '0 auto' }}>
+            <p style={{ fontSize: '16px', color: '#94A3B8', maxWidth: '580px', margin: '0 auto' }}>
               Enjoy the full Euphony studio suite instantly in your PC or mobile browser, or install the standalone Android APK on Android phones.
             </p>
           </div>
@@ -684,28 +683,28 @@ export default function App() {
             
             {/* Card 1: Web Player */}
             <AnimatedContent delay={40}>
-            <SpotlightCard className="glass-card" spotlightColor="rgba(0, 102, 255, 0.12)" style={{ padding: '36px', borderRadius: '24px', display: 'flex', flexDirection: 'column', position: 'relative', height: '100%' }}>
-              <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: '#EBF3FF', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
-                <Radio size={24} color="#0066FF" />
+            <SpotlightCard className="glass-card" spotlightColor="rgba(56, 189, 248, 0.18)" style={{ padding: '36px', borderRadius: '24px', display: 'flex', flexDirection: 'column', position: 'relative', height: '100%' }}>
+              <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: 'rgba(56, 189, 248, 0.14)', border: '1px solid rgba(56, 189, 248, 0.28)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
+                <Radio size={24} color="#38BDF8" />
               </div>
-              <div style={{ display: 'inline-block', padding: '3px 10px', borderRadius: '8px', background: '#F1F5F9', color: '#475569', fontSize: '11px', fontWeight: '700', textTransform: 'uppercase', marginBottom: '12px', alignSelf: 'flex-start' }}>
+              <div style={{ display: 'inline-block', padding: '4px 10px', borderRadius: '8px', background: 'rgba(148, 163, 184, 0.12)', color: '#CBD5E1', fontSize: '11px', fontWeight: '700', textTransform: 'uppercase', marginBottom: '12px', alignSelf: 'flex-start' }}>
                 PC &amp; Mobile • Zero Install
               </div>
-              <h3 style={{ fontSize: '24px', fontWeight: '800', color: '#0F172A', marginBottom: '12px' }}>
+              <h3 style={{ fontSize: '24px', fontWeight: '800', color: '#F8FAFC', marginBottom: '12px' }}>
                 Euphony Web Streaming
               </h3>
-              <p style={{ fontSize: '14px', color: '#64748B', lineHeight: '1.6', marginBottom: '24px', flex: 1 }}>
+              <p style={{ fontSize: '14px', color: '#94A3B8', lineHeight: '1.6', marginBottom: '24px', flex: 1 }}>
                 Start streaming immediately on Windows, Mac, iPhone, or Android in Chrome, Safari, Edge, or Firefox with full 4-stem isolation and account sync.
               </p>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '28px', fontSize: '13px', color: '#334155' }}>
+              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '28px', fontSize: '13px', color: '#CBD5E1' }}>
                 <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Check size={16} color="#0066FF" /> Works on both PC and mobile browsers
+                  <Check size={16} color="#38BDF8" /> Works on both PC and mobile browsers
                 </li>
                 <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Check size={16} color="#0066FF" /> Full 4-stem real-time separation
+                  <Check size={16} color="#38BDF8" /> Full 4-stem real-time separation
                 </li>
                 <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Check size={16} color="#0066FF" /> Synced listening history &amp; favorites
+                  <Check size={16} color="#38BDF8" /> Synced listening history &amp; favorites
                 </li>
               </ul>
               <button
@@ -730,31 +729,31 @@ export default function App() {
 
             {/* Card 2: Android APK */}
             <AnimatedContent delay={130}>
-            <SpotlightCard className="glass-card" spotlightColor="rgba(0, 102, 255, 0.15)" style={{ padding: '36px', borderRadius: '24px', display: 'flex', flexDirection: 'column', position: 'relative', border: '2px solid rgba(0, 102, 255, 0.4)', height: '100%' }}>
-              <div style={{ position: 'absolute', top: '16px', right: '16px', background: 'linear-gradient(135deg, #0066FF, #0052CC)', color: '#FFFFFF', fontSize: '11px', fontWeight: '800', padding: '4px 10px', borderRadius: '12px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+            <SpotlightCard className="glass-card" spotlightColor="rgba(124, 58, 237, 0.22)" style={{ padding: '36px', borderRadius: '24px', display: 'flex', flexDirection: 'column', position: 'relative', border: '1.5px solid rgba(56, 189, 248, 0.45)', height: '100%' }}>
+              <div style={{ position: 'absolute', top: '16px', right: '16px', background: 'linear-gradient(135deg, #2563EB, #7C3AED)', color: '#FFFFFF', fontSize: '11px', fontWeight: '800', padding: '4px 10px', borderRadius: '12px', textTransform: 'uppercase', letterSpacing: '0.5px', boxShadow: '0 4px 14px rgba(124, 58, 237, 0.35)' }}>
                 Android Only
               </div>
-              <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: 'rgba(0, 102, 255, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
-                <Download size={24} color="#0066FF" />
+              <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: 'rgba(124, 58, 237, 0.16)', border: '1px solid rgba(167, 139, 250, 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
+                <Download size={24} color="#A78BFA" />
               </div>
-              <div style={{ display: 'inline-block', padding: '3px 10px', borderRadius: '8px', background: '#DCFCE7', color: '#166534', fontSize: '11px', fontWeight: '700', textTransform: 'uppercase', marginBottom: '12px', alignSelf: 'flex-start' }}>
+              <div style={{ display: 'inline-block', padding: '4px 10px', borderRadius: '8px', background: 'rgba(16, 185, 129, 0.14)', color: '#34D399', fontSize: '11px', fontWeight: '700', textTransform: 'uppercase', marginBottom: '12px', alignSelf: 'flex-start' }}>
                 Android Mobile App
               </div>
-              <h3 style={{ fontSize: '24px', fontWeight: '800', color: '#0F172A', marginBottom: '12px' }}>
+              <h3 style={{ fontSize: '24px', fontWeight: '800', color: '#F8FAFC', marginBottom: '12px' }}>
                 Euphony Android APK
               </h3>
-              <p style={{ fontSize: '14px', color: '#64748B', lineHeight: '1.6', marginBottom: '24px', flex: 1 }}>
+              <p style={{ fontSize: '14px', color: '#94A3B8', lineHeight: '1.6', marginBottom: '24px', flex: 1 }}>
                 Download the standalone Android application (.apk) for Android phones. Enjoy lock-screen media controls, Custom Tab Google sign-in, and background playback.
               </p>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '28px', fontSize: '13px', color: '#334155' }}>
+              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '28px', fontSize: '13px', color: '#CBD5E1' }}>
                 <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Check size={16} color="#10B981" /> Lock-screen &amp; media notification controls
+                  <Check size={16} color="#34D399" /> Lock-screen &amp; media notification controls
                 </li>
                 <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Check size={16} color="#10B981" /> Dedicated background audio service
+                  <Check size={16} color="#34D399" /> Dedicated background audio service
                 </li>
                 <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Check size={16} color="#10B981" /> Exclusively for Android mobile (7.0+)
+                  <Check size={16} color="#34D399" /> Exclusively for Android mobile (7.0+)
                 </li>
               </ul>
               <a
@@ -783,11 +782,11 @@ export default function App() {
       </section>
 
       {/* ===================== WHY EUPHONY? (SPOTIFY STYLE) ===================== */}
-      <section id="why-euphony" style={{ padding: '80px 24px', background: '#F8FAFC', borderTop: '1px solid #E2E8F0', borderBottom: '1px solid #E2E8F0' }}>
+      <section id="why-euphony" style={{ position: 'relative', zIndex: 1, padding: '80px 24px', background: 'rgba(11, 17, 32, 0.58)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', borderTop: '1px solid rgba(148, 163, 184, 0.12)', borderBottom: '1px solid rgba(148, 163, 184, 0.12)' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '56px' }}>
-            <span style={{ fontSize: '13px', fontWeight: '800', color: '#0066FF', textTransform: 'uppercase', letterSpacing: '1px' }}>Pure Sound. No Compromises.</span>
-            <h2 style={{ fontSize: '36px', fontWeight: '800', color: '#0F172A', letterSpacing: '-0.8px', marginTop: '8px' }}>
+            <span style={{ fontSize: '13px', fontWeight: '800', color: '#38BDF8', textTransform: 'uppercase', letterSpacing: '1px' }}>Pure Sound. No Compromises.</span>
+            <h2 style={{ fontSize: '36px', fontWeight: '800', color: '#F8FAFC', letterSpacing: '-0.8px', marginTop: '8px' }}>
               Why choose Euphony?
             </h2>
           </div>
@@ -796,12 +795,12 @@ export default function App() {
             
             {/* Feature 1 */}
             <AnimatedContent delay={0}>
-            <SpotlightCard className="glass-card" spotlightColor="rgba(0, 102, 255, 0.12)" style={{ padding: '28px', borderRadius: '20px', height: '100%' }}>
-              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#EBF3FF', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '18px' }}>
-                <SlidersHorizontal size={22} color="#0066FF" />
+            <SpotlightCard className="glass-card" spotlightColor="rgba(59, 130, 246, 0.18)" style={{ padding: '28px', borderRadius: '20px', height: '100%' }}>
+              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(59, 130, 246, 0.16)', border: '1px solid rgba(96, 165, 250, 0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '18px' }}>
+                <SlidersHorizontal size={22} color="#60A5FA" />
               </div>
-              <h4 style={{ fontSize: '18px', fontWeight: '800', color: '#0F172A', marginBottom: '8px' }}>AI Stem Separator</h4>
-              <p style={{ fontSize: '13px', color: '#64748B', lineHeight: '1.6' }}>
+              <h4 style={{ fontSize: '18px', fontWeight: '800', color: '#F8FAFC', marginBottom: '8px' }}>AI Stem Separator</h4>
+              <p style={{ fontSize: '13px', color: '#94A3B8', lineHeight: '1.6' }}>
                 Isolate vocals, mute drums, crank the bass, or create your own karaoke backing track in real-time on any track.
               </p>
             </SpotlightCard>
@@ -809,12 +808,12 @@ export default function App() {
 
             {/* Feature 2 */}
             <AnimatedContent delay={80}>
-            <SpotlightCard className="glass-card" spotlightColor="rgba(16, 185, 129, 0.12)" style={{ padding: '28px', borderRadius: '20px', height: '100%' }}>
-              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#DCFCE7', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '18px' }}>
-                <Sparkles size={22} color="#10B981" />
+            <SpotlightCard className="glass-card" spotlightColor="rgba(16, 185, 129, 0.16)" style={{ padding: '28px', borderRadius: '20px', height: '100%' }}>
+              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(16, 185, 129, 0.16)', border: '1px solid rgba(52, 211, 153, 0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '18px' }}>
+                <Sparkles size={22} color="#34D399" />
               </div>
-              <h4 style={{ fontSize: '18px', fontWeight: '800', color: '#0F172A', marginBottom: '8px' }}>Ultra-Fluid Playback</h4>
-              <p style={{ fontSize: '13px', color: '#64748B', lineHeight: '1.6' }}>
+              <h4 style={{ fontSize: '18px', fontWeight: '800', color: '#F8FAFC', marginBottom: '8px' }}>Ultra-Fluid Playback</h4>
+              <p style={{ fontSize: '13px', color: '#94A3B8', lineHeight: '1.6' }}>
                 Engineered with hardware compositing and zero-latency audio pipelines so scrolling and playback never skip a beat.
               </p>
             </SpotlightCard>
@@ -822,12 +821,12 @@ export default function App() {
 
             {/* Feature 3 */}
             <AnimatedContent delay={160}>
-            <SpotlightCard className="glass-card" spotlightColor="rgba(239, 68, 68, 0.10)" style={{ padding: '28px', borderRadius: '20px', height: '100%' }}>
-              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#FEE2E2', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '18px' }}>
-                <Layers size={22} color="#EF4444" />
+            <SpotlightCard className="glass-card" spotlightColor="rgba(244, 63, 94, 0.15)" style={{ padding: '28px', borderRadius: '20px', height: '100%' }}>
+              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(244, 63, 94, 0.16)', border: '1px solid rgba(251, 113, 133, 0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '18px' }}>
+                <Layers size={22} color="#FB7185" />
               </div>
-              <h4 style={{ fontSize: '18px', fontWeight: '800', color: '#0F172A', marginBottom: '8px' }}>Cloud Synced Library</h4>
-              <p style={{ fontSize: '13px', color: '#64748B', lineHeight: '1.6' }}>
+              <h4 style={{ fontSize: '18px', fontWeight: '800', color: '#F8FAFC', marginBottom: '8px' }}>Cloud Synced Library</h4>
+              <p style={{ fontSize: '13px', color: '#94A3B8', lineHeight: '1.6' }}>
                 Create custom playlists and mark favorite tracks. Your listening history and stats stay synchronized on all your devices.
               </p>
             </SpotlightCard>
@@ -835,12 +834,12 @@ export default function App() {
 
             {/* Feature 4 */}
             <AnimatedContent delay={240}>
-            <SpotlightCard className="glass-card" spotlightColor="rgba(217, 119, 6, 0.10)" style={{ padding: '28px', borderRadius: '20px', height: '100%' }}>
-              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#FEF3C7', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '18px' }}>
-                <ShieldCheck size={22} color="#D97706" />
+            <SpotlightCard className="glass-card" spotlightColor="rgba(245, 158, 11, 0.15)" style={{ padding: '28px', borderRadius: '20px', height: '100%' }}>
+              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(245, 158, 11, 0.16)', border: '1px solid rgba(251, 191, 36, 0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '18px' }}>
+                <ShieldCheck size={22} color="#FBBF24" />
               </div>
-              <h4 style={{ fontSize: '18px', fontWeight: '800', color: '#0F172A', marginBottom: '8px' }}>100% Ad-Free &amp; Private</h4>
-              <p style={{ fontSize: '13px', color: '#64748B', lineHeight: '1.6' }}>
+              <h4 style={{ fontSize: '18px', fontWeight: '800', color: '#F8FAFC', marginBottom: '8px' }}>100% Ad-Free &amp; Private</h4>
+              <p style={{ fontSize: '13px', color: '#94A3B8', lineHeight: '1.6' }}>
                 No paywalls, no audio ads between songs, and no invasive trackers. Just pure, uninterrupted musical bliss.
               </p>
             </SpotlightCard>
@@ -851,13 +850,13 @@ export default function App() {
       </section>
 
       {/* ===================== STREAM OR DOWNLOAD EUPHONY (2 OPTIONS ONLY) ===================== */}
-      <section id="download" style={{ padding: '90px 24px', maxWidth: '860px', margin: '0 auto', width: '100%' }}>
+      <section id="download" style={{ position: 'relative', zIndex: 1, padding: '90px 24px', maxWidth: '860px', margin: '0 auto', width: '100%' }}>
         <div style={{ textAlign: 'center', marginBottom: '56px' }}>
-          <span style={{ fontSize: '13px', fontWeight: '800', color: '#0066FF', textTransform: 'uppercase', letterSpacing: '1px' }}>Universal Access</span>
-          <h2 style={{ fontSize: '36px', fontWeight: '800', color: '#0F172A', letterSpacing: '-0.8px', marginTop: '8px', marginBottom: '12px' }}>
+          <span style={{ fontSize: '13px', fontWeight: '800', color: '#38BDF8', textTransform: 'uppercase', letterSpacing: '1px' }}>Universal Access</span>
+          <h2 style={{ fontSize: '36px', fontWeight: '800', color: '#F8FAFC', letterSpacing: '-0.8px', marginTop: '8px', marginBottom: '12px' }}>
             Stream or Download Euphony
           </h2>
-          <p style={{ fontSize: '16px', color: '#64748B', maxWidth: '600px', margin: '0 auto' }}>
+          <p style={{ fontSize: '16px', color: '#94A3B8', maxWidth: '600px', margin: '0 auto' }}>
             Use Web Streaming on any PC or mobile browser, or download the standalone APK for Android mobile.
           </p>
         </div>
@@ -873,21 +872,22 @@ export default function App() {
                 top: '-12px',
                 left: '50%',
                 transform: 'translateX(-50%)',
-                background: '#0066FF',
+                background: 'linear-gradient(135deg, #2563EB, #38BDF8)',
                 color: '#FFFFFF',
                 fontSize: '11px',
                 fontWeight: '800',
-                padding: '2px 10px',
+                padding: '3px 12px',
                 borderRadius: '12px',
                 whiteSpace: 'nowrap',
-                zIndex: 10
+                zIndex: 10,
+                boxShadow: '0 4px 12px rgba(56, 189, 248, 0.35)'
               }}>
                 Your Device
               </div>
             )}
           <SpotlightCard
             className="glass-card"
-            spotlightColor="rgba(0, 102, 255, 0.13)"
+            spotlightColor="rgba(56, 189, 248, 0.18)"
             style={{
               padding: '32px 28px',
               borderRadius: '20px',
@@ -895,35 +895,36 @@ export default function App() {
               flexDirection: 'column',
               position: 'relative',
               height: '100%',
-              border: !isAndroid ? '2px solid #0066FF' : '1px solid #E2E8F0'
+              border: !isAndroid ? '1.5px solid #38BDF8' : '1px solid rgba(148, 163, 184, 0.16)'
             }}
           >
             <div style={{
               width: '52px',
               height: '52px',
               borderRadius: '14px',
-              background: !isAndroid ? '#0066FF' : '#F1F5F9',
-              color: !isAndroid ? '#FFFFFF' : '#0F172A',
+              background: !isAndroid ? 'linear-gradient(135deg, #2563EB, #0284C7)' : 'rgba(30, 41, 59, 0.85)',
+              color: !isAndroid ? '#FFFFFF' : '#E2E8F0',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              marginBottom: '18px'
+              marginBottom: '18px',
+              boxShadow: !isAndroid ? '0 8px 20px rgba(37, 99, 235, 0.35)' : 'none'
             }}>
               <Monitor size={26} />
             </div>
 
-            <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#0F172A', marginBottom: '4px' }}>
+            <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#F8FAFC', marginBottom: '4px' }}>
               Web Streaming
             </h3>
-            <span style={{ fontSize: '12px', color: '#64748B', marginBottom: '14px' }}>
+            <span style={{ fontSize: '12px', color: '#94A3B8', marginBottom: '14px' }}>
               PC &amp; Mobile Browsers (Windows, Mac, iOS, Android)
             </span>
 
-            <p style={{ fontSize: '13px', color: '#475569', lineHeight: '1.5', marginBottom: '20px', flex: 1 }}>
+            <p style={{ fontSize: '13px', color: '#CBD5E1', lineHeight: '1.5', marginBottom: '20px', flex: 1 }}>
               Instant browser streaming across desktop and mobile with zero downloads, real-time 4-stem isolation, and synced playlists.
             </p>
 
-            <div style={{ padding: '8px 12px', background: '#F8FAFC', borderRadius: '10px', marginBottom: '20px', fontSize: '11px', color: '#64748B', display: 'flex', justifyContent: 'space-between' }}>
+            <div style={{ padding: '8px 12px', background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(148, 163, 184, 0.14)', borderRadius: '10px', marginBottom: '20px', fontSize: '11px', color: '#94A3B8', display: 'flex', justifyContent: 'space-between' }}>
               <span>PC &amp; Mobile</span>
               <span>Instant Web App</span>
             </div>
@@ -956,21 +957,22 @@ export default function App() {
                 top: '-12px',
                 left: '50%',
                 transform: 'translateX(-50%)',
-                background: '#0066FF',
+                background: 'linear-gradient(135deg, #2563EB, #38BDF8)',
                 color: '#FFFFFF',
                 fontSize: '11px',
                 fontWeight: '800',
-                padding: '2px 10px',
+                padding: '3px 12px',
                 borderRadius: '12px',
                 whiteSpace: 'nowrap',
-                zIndex: 10
+                zIndex: 10,
+                boxShadow: '0 4px 12px rgba(56, 189, 248, 0.35)'
               }}>
                 Your Device
               </div>
             )}
           <SpotlightCard
             className="glass-card"
-            spotlightColor="rgba(0, 102, 255, 0.13)"
+            spotlightColor="rgba(124, 58, 237, 0.2)"
             style={{
               padding: '32px 28px',
               borderRadius: '20px',
@@ -978,35 +980,36 @@ export default function App() {
               flexDirection: 'column',
               position: 'relative',
               height: '100%',
-              border: isAndroid ? '2px solid #0066FF' : '1px solid #E2E8F0'
+              border: isAndroid ? '1.5px solid #38BDF8' : '1px solid rgba(148, 163, 184, 0.16)'
             }}
           >
             <div style={{
               width: '52px',
               height: '52px',
               borderRadius: '14px',
-              background: isAndroid ? '#0066FF' : '#F1F5F9',
-              color: isAndroid ? '#FFFFFF' : '#0F172A',
+              background: isAndroid ? 'linear-gradient(135deg, #2563EB, #0284C7)' : 'rgba(30, 41, 59, 0.85)',
+              color: isAndroid ? '#FFFFFF' : '#E2E8F0',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              marginBottom: '18px'
+              marginBottom: '18px',
+              boxShadow: isAndroid ? '0 8px 20px rgba(37, 99, 235, 0.35)' : 'none'
             }}>
               <Smartphone size={26} />
             </div>
 
-            <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#0F172A', marginBottom: '4px' }}>
+            <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#F8FAFC', marginBottom: '4px' }}>
               {androidPlatform.name}
             </h3>
-            <span style={{ fontSize: '12px', color: '#64748B', marginBottom: '14px' }}>
+            <span style={{ fontSize: '12px', color: '#94A3B8', marginBottom: '14px' }}>
               {androidPlatform.tagline}
             </span>
 
-            <p style={{ fontSize: '13px', color: '#475569', lineHeight: '1.5', marginBottom: '20px', flex: 1 }}>
+            <p style={{ fontSize: '13px', color: '#CBD5E1', lineHeight: '1.5', marginBottom: '20px', flex: 1 }}>
               {androidPlatform.description}
             </p>
 
-            <div style={{ padding: '8px 12px', background: '#F8FAFC', borderRadius: '10px', marginBottom: '20px', fontSize: '11px', color: '#64748B', display: 'flex', justifyContent: 'space-between' }}>
+            <div style={{ padding: '8px 12px', background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(148, 163, 184, 0.14)', borderRadius: '10px', marginBottom: '20px', fontSize: '11px', color: '#94A3B8', display: 'flex', justifyContent: 'space-between' }}>
               <span>{androidPlatform.version}</span>
               <span>{androidPlatform.size}</span>
             </div>
@@ -1051,7 +1054,7 @@ export default function App() {
       </section>
 
       {/* ===================== FOOTER ===================== */}
-      <footer style={{ marginTop: 'auto', background: '#0F172A', color: '#94A3B8', padding: '60px 24px 36px' }}>
+      <footer style={{ position: 'relative', zIndex: 1, marginTop: 'auto', background: 'rgba(4, 7, 15, 0.9)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderTop: '1px solid rgba(148, 163, 184, 0.14)', color: '#94A3B8', padding: '60px 24px 36px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '40px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '30px' }}>
             
@@ -1146,9 +1149,9 @@ export default function App() {
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(15, 23, 42, 0.65)',
-            backdropFilter: 'blur(12px)',
-            WebkitBackdropFilter: 'blur(12px)',
+            background: 'rgba(2, 6, 23, 0.78)',
+            backdropFilter: 'blur(14px)',
+            WebkitBackdropFilter: 'blur(14px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -1164,11 +1167,13 @@ export default function App() {
               maxWidth: '520px',
               maxHeight: '88vh',
               overflowY: 'auto',
-              background: '#FFFFFF',
+              background: '#0F172A',
+              border: '1px solid rgba(148, 163, 184, 0.2)',
               borderRadius: '24px',
               padding: '32px',
               position: 'relative',
-              boxShadow: '0 25px 50px rgba(0,0,0,0.2)'
+              boxShadow: '0 25px 60px rgba(0, 0, 0, 0.65)',
+              color: '#E2E8F0'
             }}
             onClick={e => e.stopPropagation()}
           >
@@ -1178,15 +1183,15 @@ export default function App() {
                 position: 'absolute',
                 top: '18px',
                 right: '18px',
-                background: '#F1F5F9',
-                border: 'none',
+                background: 'rgba(30, 41, 59, 0.9)',
+                border: '1px solid rgba(148, 163, 184, 0.18)',
                 borderRadius: '50%',
                 width: '32px',
                 height: '32px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#64748B',
+                color: '#94A3B8',
                 cursor: 'pointer'
               }}
             >
@@ -1194,21 +1199,21 @@ export default function App() {
             </button>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '20px' }}>
-              <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: '#0066FF', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: 'linear-gradient(135deg, #2563EB, #0284C7)', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: '0 6px 18px rgba(37, 99, 235, 0.35)' }}>
                 <Smartphone size={24} />
               </div>
               <div>
-                <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#0F172A', margin: 0 }}>
+                <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#F8FAFC', margin: 0 }}>
                   Install on Android Mobile
                 </h3>
-                <span style={{ fontSize: '12px', color: '#0066FF', fontWeight: '700' }}>
+                <span style={{ fontSize: '12px', color: '#38BDF8', fontWeight: '700' }}>
                   Official Android APK ({androidPlatform.version} • {androidPlatform.size})
                 </span>
               </div>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', marginBottom: '24px' }}>
-              <div style={{ padding: '14px', borderRadius: '14px', background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.25)', fontSize: '13px', color: '#065F46', lineHeight: '1.5' }}>
+              <div style={{ padding: '14px', borderRadius: '14px', background: 'rgba(16, 185, 129, 0.12)', border: '1px solid rgba(52, 211, 153, 0.28)', fontSize: '13px', color: '#A7F3D0', lineHeight: '1.5' }}>
                 <strong>Standalone Android App:</strong> Installs directly from the official APK package onto your Android phone with the black Euphony icon, background playback, and Custom Tab Google sign-in.
               </div>
 
@@ -1223,19 +1228,19 @@ export default function App() {
                 </a>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', color: '#334155', lineHeight: '1.5' }}>
-                <div style={{ background: '#F8FAFC', padding: '12px 14px', borderRadius: '12px' }}>
-                  <div style={{ fontWeight: '700', color: '#0F172A', marginBottom: '4px' }}>Step 1: Download the Official APK</div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', color: '#CBD5E1', lineHeight: '1.5' }}>
+                <div style={{ background: 'rgba(30, 41, 59, 0.65)', border: '1px solid rgba(148, 163, 184, 0.14)', padding: '12px 14px', borderRadius: '12px' }}>
+                  <div style={{ fontWeight: '700', color: '#F8FAFC', marginBottom: '4px' }}>Step 1: Download the Official APK</div>
                   <span>When Chrome warns <em>"File might be harmful"</em>, tap <strong>"Download anyway"</strong>.</span>
                 </div>
 
-                <div style={{ background: '#F8FAFC', padding: '12px 14px', borderRadius: '12px' }}>
-                  <div style={{ fontWeight: '700', color: '#0F172A', marginBottom: '4px' }}>Step 2: Install from Notification or Downloads</div>
+                <div style={{ background: 'rgba(30, 41, 59, 0.65)', border: '1px solid rgba(148, 163, 184, 0.14)', padding: '12px 14px', borderRadius: '12px' }}>
+                  <div style={{ fontWeight: '700', color: '#F8FAFC', marginBottom: '4px' }}>Step 2: Install from Notification or Downloads</div>
                   <span>Open your <strong>Files / Downloads</strong> app, tap <strong>Euphony.apk</strong>, and tap <strong>"Install"</strong> (allow unknown apps from this source if prompted).</span>
                 </div>
 
-                <div style={{ background: '#F8FAFC', padding: '12px 14px', borderRadius: '12px' }}>
-                  <div style={{ fontWeight: '700', color: '#0F172A', marginBottom: '4px' }}>Step 3: Open Pure Native App</div>
+                <div style={{ background: 'rgba(30, 41, 59, 0.65)', border: '1px solid rgba(148, 163, 184, 0.14)', padding: '12px 14px', borderRadius: '12px' }}>
+                  <div style={{ fontWeight: '700', color: '#F8FAFC', marginBottom: '4px' }}>Step 3: Open Pure Native App</div>
                   <span>Tap <strong>"Open"</strong> to launch Euphony directly from your phone's home screen with full background playback.</span>
                 </div>
               </div>

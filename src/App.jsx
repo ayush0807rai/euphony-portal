@@ -2,7 +2,8 @@ import React, { useState, useEffect, useMemo, lazy, Suspense, useRef } from 'rea
 import {
   Play, Download, ExternalLink, Smartphone, Monitor, Check,
   SlidersHorizontal, Sparkles, Layers, ShieldCheck, ChevronDown,
-  LogOut, User, ArrowRight, CheckCircle2, Menu, X, Radio
+  LogOut, User, ArrowRight, Menu, X, Radio,
+  AudioWaveform, Users, Award, BarChart3, Music2
 } from 'lucide-react';
 import GhostFibers from './components/GhostFibers';
 import BlurText from './components/BlurText';
@@ -640,11 +641,7 @@ export default function App() {
             fontWeight: '600'
           }}>
             <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <CheckCircle2 size={16} color="#34D399" /> No credit card required
-            </span>
-            <span>•</span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <ShieldCheck size={16} color="#38BDF8" /> Verified clean & safe
+              <ShieldCheck size={16} color="#38BDF8" /> Verified clean &amp; safe
             </span>
             <span>•</span>
             <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -781,71 +778,192 @@ export default function App() {
         </div>
       </section>
 
-      {/* ===================== WHY EUPHONY? (SPOTIFY STYLE) ===================== */}
+      {/* ===================== WHY EUPHONY? (FULL FEATURE SHOWCASE) ===================== */}
       <section id="why-euphony" style={{ position: 'relative', zIndex: 1, padding: '80px 24px', background: 'rgba(11, 17, 32, 0.58)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', borderTop: '1px solid rgba(148, 163, 184, 0.12)', borderBottom: '1px solid rgba(148, 163, 184, 0.12)' }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+        <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '56px' }}>
             <span style={{ fontSize: '13px', fontWeight: '800', color: '#38BDF8', textTransform: 'uppercase', letterSpacing: '1px' }}>Pure Sound. No Compromises.</span>
-            <h2 style={{ fontSize: '36px', fontWeight: '800', color: '#F8FAFC', letterSpacing: '-0.8px', marginTop: '8px' }}>
+            <h2 style={{ fontSize: '36px', fontWeight: '800', color: '#F8FAFC', letterSpacing: '-0.8px', marginTop: '8px', marginBottom: '12px' }}>
               Why choose Euphony?
             </h2>
+            <p style={{ fontSize: '16px', color: '#94A3B8', maxWidth: '640px', margin: '0 auto' }}>
+              Everything built into Euphony—from real-time 4-stem mixing and seamless crossfades to live Jam rooms, annual Wrapped stories, deep stats, and mood-based music queues.
+            </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '28px' }}>
-            
-            {/* Feature 1 */}
-            <AnimatedContent delay={0}>
-            <SpotlightCard className="glass-card" spotlightColor="rgba(59, 130, 246, 0.18)" style={{ padding: '28px', borderRadius: '20px', height: '100%' }}>
-              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(59, 130, 246, 0.16)', border: '1px solid rgba(96, 165, 250, 0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '18px' }}>
-                <SlidersHorizontal size={22} color="#60A5FA" />
-              </div>
-              <h4 style={{ fontSize: '18px', fontWeight: '800', color: '#F8FAFC', marginBottom: '8px' }}>AI Stem Separator</h4>
-              <p style={{ fontSize: '13px', color: '#94A3B8', lineHeight: '1.6' }}>
-                Isolate vocals, mute drums, crank the bass, or create your own karaoke backing track in real-time on any track.
-              </p>
-            </SpotlightCard>
-            </AnimatedContent>
-
-            {/* Feature 2 */}
-            <AnimatedContent delay={80}>
-            <SpotlightCard className="glass-card" spotlightColor="rgba(16, 185, 129, 0.16)" style={{ padding: '28px', borderRadius: '20px', height: '100%' }}>
-              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(16, 185, 129, 0.16)', border: '1px solid rgba(52, 211, 153, 0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '18px' }}>
-                <Sparkles size={22} color="#34D399" />
-              </div>
-              <h4 style={{ fontSize: '18px', fontWeight: '800', color: '#F8FAFC', marginBottom: '8px' }}>Ultra-Fluid Playback</h4>
-              <p style={{ fontSize: '13px', color: '#94A3B8', lineHeight: '1.6' }}>
-                Engineered with hardware compositing and zero-latency audio pipelines so scrolling and playback never skip a beat.
-              </p>
-            </SpotlightCard>
-            </AnimatedContent>
-
-            {/* Feature 3 */}
-            <AnimatedContent delay={160}>
-            <SpotlightCard className="glass-card" spotlightColor="rgba(244, 63, 94, 0.15)" style={{ padding: '28px', borderRadius: '20px', height: '100%' }}>
-              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(244, 63, 94, 0.16)', border: '1px solid rgba(251, 113, 133, 0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '18px' }}>
-                <Layers size={22} color="#FB7185" />
-              </div>
-              <h4 style={{ fontSize: '18px', fontWeight: '800', color: '#F8FAFC', marginBottom: '8px' }}>Cloud Synced Library</h4>
-              <p style={{ fontSize: '13px', color: '#94A3B8', lineHeight: '1.6' }}>
-                Create custom playlists and mark favorite tracks. Your listening history and stats stay synchronized on all your devices.
-              </p>
-            </SpotlightCard>
-            </AnimatedContent>
-
-            {/* Feature 4 */}
-            <AnimatedContent delay={240}>
-            <SpotlightCard className="glass-card" spotlightColor="rgba(245, 158, 11, 0.15)" style={{ padding: '28px', borderRadius: '20px', height: '100%' }}>
-              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(245, 158, 11, 0.16)', border: '1px solid rgba(251, 191, 36, 0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '18px' }}>
-                <ShieldCheck size={22} color="#FBBF24" />
-              </div>
-              <h4 style={{ fontSize: '18px', fontWeight: '800', color: '#F8FAFC', marginBottom: '8px' }}>100% Ad-Free &amp; Private</h4>
-              <p style={{ fontSize: '13px', color: '#94A3B8', lineHeight: '1.6' }}>
-                No paywalls, no audio ads between songs, and no invasive trackers. Just pure, uninterrupted musical bliss.
-              </p>
-            </SpotlightCard>
-            </AnimatedContent>
-
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(245px, 1fr))', gap: '24px' }}>
+            {[
+              {
+                icon: SlidersHorizontal,
+                color: '#60A5FA',
+                bg: 'rgba(59, 130, 246, 0.16)',
+                border: 'rgba(96, 165, 250, 0.25)',
+                spotlight: 'rgba(59, 130, 246, 0.18)',
+                title: 'AI Stem Separator',
+                desc: 'Isolate vocals, mute drums, crank the bass, or create your own karaoke backing track in real-time on any song.'
+              },
+              {
+                icon: AudioWaveform,
+                color: '#38BDF8',
+                bg: 'rgba(56, 189, 248, 0.16)',
+                border: 'rgba(56, 189, 248, 0.28)',
+                spotlight: 'rgba(56, 189, 248, 0.18)',
+                title: 'Seamless Crossfade',
+                desc: 'Enjoy smooth DJ-style transitions between tracks with customizable fade timing so the beat never drops into silence.'
+              },
+              {
+                icon: Users,
+                color: '#A78BFA',
+                bg: 'rgba(139, 92, 246, 0.16)',
+                border: 'rgba(167, 139, 250, 0.28)',
+                spotlight: 'rgba(139, 92, 246, 0.2)',
+                title: 'Live Jam Sessions',
+                desc: 'Host or join real-time Jam rooms with friends, share a live invite link, and listen to synchronized queues together.'
+              },
+              {
+                icon: Award,
+                color: '#F472B6',
+                bg: 'rgba(244, 114, 182, 0.16)',
+                border: 'rgba(244, 114, 182, 0.28)',
+                spotlight: 'rgba(244, 114, 182, 0.18)',
+                title: 'Euphony Wrapped',
+                desc: 'Interactive yearly story cards showcasing your top artists, most played songs, minutes listened, and sonic mood persona.'
+              },
+              {
+                icon: BarChart3,
+                color: '#34D399',
+                bg: 'rgba(16, 185, 129, 0.16)',
+                border: 'rgba(52, 211, 153, 0.25)',
+                spotlight: 'rgba(16, 185, 129, 0.16)',
+                title: 'Live Listening Stats',
+                desc: 'Detailed play counters, monthly listening archives, and artist rankings synced automatically across your devices.'
+              },
+              {
+                icon: Music2,
+                color: '#FB923C',
+                bg: 'rgba(249, 115, 22, 0.16)',
+                border: 'rgba(251, 146, 60, 0.28)',
+                spotlight: 'rgba(249, 115, 22, 0.18)',
+                title: 'Mood Song Partitioning',
+                desc: 'Browse your library partitioned by vibe—switch instantly into Romantic, Chill, Energetic, Classical, Party, or Retro queues.'
+              },
+              {
+                icon: Sparkles,
+                color: '#2DD4BF',
+                bg: 'rgba(45, 212, 191, 0.16)',
+                border: 'rgba(45, 212, 191, 0.25)',
+                spotlight: 'rgba(45, 212, 191, 0.16)',
+                title: 'Ultra-Fluid Playback',
+                desc: 'Engineered with hardware compositing and zero-latency audio pipelines so scrolling, crossfading, and stems stay silky smooth.'
+              },
+              {
+                icon: Layers,
+                color: '#FBBF24',
+                bg: 'rgba(245, 158, 11, 0.16)',
+                border: 'rgba(251, 191, 36, 0.25)',
+                spotlight: 'rgba(245, 158, 11, 0.15)',
+                title: 'Cloud Synced & Ad-Free',
+                desc: 'Sync playlists, liked songs, lyrics, and listening history across Web and Android APK with 100% ad-free playback.'
+              }
+            ].map((feat, idx) => {
+              const IconComp = feat.icon;
+              return (
+                <AnimatedContent key={feat.title} delay={idx * 55}>
+                  <SpotlightCard className="glass-card" spotlightColor={feat.spotlight} style={{ padding: '26px', borderRadius: '20px', height: '100%' }}>
+                    <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: feat.bg, border: `1px solid ${feat.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px' }}>
+                      <IconComp size={22} color={feat.color} />
+                    </div>
+                    <h4 style={{ fontSize: '18px', fontWeight: '800', color: '#F8FAFC', marginBottom: '8px' }}>{feat.title}</h4>
+                    <p style={{ fontSize: '13px', color: '#94A3B8', lineHeight: '1.6' }}>
+                      {feat.desc}
+                    </p>
+                  </SpotlightCard>
+                </AnimatedContent>
+              );
+            })}
           </div>
+
+          {/* Mood Partitions Spotlight Banner */}
+          <AnimatedContent delay={180}>
+            <SpotlightCard
+              className="glass-card"
+              spotlightColor="rgba(56, 189, 248, 0.18)"
+              style={{
+                marginTop: '32px',
+                padding: '32px',
+                borderRadius: '24px',
+                border: '1px solid rgba(56, 189, 248, 0.28)',
+                background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 27, 75, 0.55) 100%)'
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '20px', marginBottom: '22px' }}>
+                <div>
+                  <span style={{ fontSize: '11px', fontWeight: '800', color: '#38BDF8', textTransform: 'uppercase', letterSpacing: '1px' }}>
+                    Smart Library Organization
+                  </span>
+                  <h3 style={{ fontSize: '22px', fontWeight: '800', color: '#F8FAFC', marginTop: '4px', marginBottom: '6px' }}>
+                    Every song partitioned by your exact mood
+                  </h3>
+                  <p style={{ fontSize: '13.5px', color: '#94A3B8', maxWidth: '620px', lineHeight: '1.5' }}>
+                    Filter and play curated mood channels in one tap—or customize mood tags per track so your queue always matches the moment.
+                  </p>
+                </div>
+                <button
+                  onClick={handleOpenWebPlayer}
+                  className="btn-primary"
+                  style={{
+                    padding: '12px 20px',
+                    borderRadius: '14px',
+                    fontSize: '13.5px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    whiteSpace: 'nowrap'
+                  }}
+                >
+                  <span>Try Mood Queues</span>
+                  <ArrowRight size={15} />
+                </button>
+              </div>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+                {[
+                  { label: 'Romantic', emoji: '💖', color: '#ff4d88' },
+                  { label: 'Chill', emoji: '☕', color: '#4da6ff' },
+                  { label: 'Energetic', emoji: '⚡', color: '#ffb84d' },
+                  { label: 'Yearning', emoji: '🌧️', color: '#a0a0c8' },
+                  { label: 'Classical', emoji: '🎻', color: '#d49b5a' },
+                  { label: 'Party', emoji: '🪩', color: '#ff007f' },
+                  { label: 'Retro', emoji: '📻', color: '#2a9d8f' },
+                  { label: 'Desi Pop', emoji: '🪘', color: '#f77f00' },
+                  { label: 'Electronic', emoji: '🎧', color: '#00e5ff' },
+                  { label: 'Monsoon', emoji: '☔', color: '#38bdf8' },
+                  { label: 'Pop', emoji: '🎤', color: '#d946ef' },
+                  { label: 'Festival', emoji: '🪔', color: '#ff5722' }
+                ].map((mood) => (
+                  <span
+                    key={mood.label}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '7px',
+                      padding: '8px 14px',
+                      borderRadius: '999px',
+                      background: 'rgba(15, 23, 42, 0.78)',
+                      border: `1px solid ${mood.color}55`,
+                      color: '#F1F5F9',
+                      fontSize: '13px',
+                      fontWeight: '700',
+                      boxShadow: `0 4px 14px ${mood.color}18`
+                    }}
+                  >
+                    <span>{mood.emoji}</span>
+                    <span>{mood.label}</span>
+                  </span>
+                ))}
+              </div>
+            </SpotlightCard>
+          </AnimatedContent>
         </div>
       </section>
 
@@ -1082,10 +1200,10 @@ export default function App() {
               <div>
                 <h4 style={{ fontSize: '14px', fontWeight: '700', color: '#FFFFFF', marginBottom: '14px' }}>Features</h4>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '13px' }}>
-                  <a href="#why-euphony" style={{ color: '#94A3B8' }}>AI Stem Separation</a>
-                  <a href="#why-euphony" style={{ color: '#94A3B8' }}>Hardware Composited Audio</a>
-                  <a href="#why-euphony" style={{ color: '#94A3B8' }}>Smart Playlists</a>
-                  <a href="#why-euphony" style={{ color: '#94A3B8' }}>Listening Analytics</a>
+                  <a href="#why-euphony" style={{ color: '#94A3B8' }}>AI Stem Separation &amp; Crossfade</a>
+                  <a href="#why-euphony" style={{ color: '#94A3B8' }}>Live Jam Sessions</a>
+                  <a href="#why-euphony" style={{ color: '#94A3B8' }}>Euphony Wrapped &amp; Stats</a>
+                  <a href="#why-euphony" style={{ color: '#94A3B8' }}>Mood Song Partitioning</a>
                 </div>
               </div>
 

@@ -1,6 +1,6 @@
 {
-  "versionCode": 26,
-  "versionName": "3.4",
+  "versionCode": 27,
+  "versionName": "3.5",
   "apkUrl": "https://euphony-portal.vercel.app/downloads/Euphony.apk",
   "fallbackApkUrl": "https://raw.githubusercontent.com/ayush0807rai/euphony-portal/main/public/downloads/Euphony.apk",
   "notes": "Enjoy the new version and features!",

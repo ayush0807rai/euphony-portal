@@ -1,7 +1,8 @@
 {
-  "versionCode": 18,
-  "versionName": "2.7",
+  "versionCode": 19,
+  "versionName": "2.8",
   "apkUrl": "https://euphony-portal.vercel.app/downloads/Euphony.apk",
+  "fallbackApkUrl": "https://raw.githubusercontent.com/ayush0807rai/euphony-portal/main/public/downloads/Euphony.apk",
   "notes": "Enjoy the new version and features!",
   "mandatory": false
 }
